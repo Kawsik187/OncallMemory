@@ -1,0 +1,9 @@
+[
+  {
+    "entity": "svc-billing-sync",
+    "event_time": "2026-12-29T02:48:00+00:00",
+    "action": "role_revoked",
+    "result": "PERMISSION_DENIED",
+    "message": "IAM role revoked: 403 PERMISSION_DENIED reading ledger_export"
+  }
+]

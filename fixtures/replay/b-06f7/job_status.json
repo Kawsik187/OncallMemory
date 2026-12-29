@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "edge-lb-east",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "status": "succeeded",
+    "message": "Healthy control region east remained on port 8080 with 0 errors"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "proc_zeta_42",
+    "event_time": "2026-12-29T07:30:00+05:00",
+    "status": "succeeded",
+    "message": "Last healthy execution ok"
+  },
+  {
+    "entity": "proc_zeta_42",
+    "event_time": "2026-12-28T22:50:00-04:00",
+    "status": "failed",
+    "message": "Execution failed: schema mismatch"
+  }
+]

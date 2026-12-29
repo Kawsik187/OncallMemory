@@ -1,0 +1,1066 @@
+{
+  "run_id": "run-7a3e5831ab0f",
+  "level": 1,
+  "state": "DIAGNOSIS_COMPLETE",
+  "source_mode": "replay",
+  "source_set_id": "b-01f4-ren",
+  "created_at_utc": "2026-12-29T05:03:28.045356+00:00",
+  "updated_at_utc": "2026-12-29T05:03:28.055858+00:00",
+  "stop_reason": "sufficient_corroborated_evidence",
+  "signal": {
+    "alert_text": "rpt_delta_19 output delayed",
+    "title": "rpt_delta_19 output delayed",
+    "service": "proc_zeta_42",
+    "resource": "rpt_delta_19",
+    "environment": null,
+    "event_id": null,
+    "source": null,
+    "event_time": "2026-12-29T08:00:00+05:00",
+    "event_time_utc": "2026-12-29T03:00:00+00:00",
+    "received_at_utc": "2026-12-29T05:03:28.044488+00:00",
+    "metric": "lag_mins",
+    "value": 55.0,
+    "unit": "minutes",
+    "threshold": 15.0,
+    "trace_id": null,
+    "job_id": null,
+    "description": "",
+    "symptoms": "",
+    "error_logs": "",
+    "attributes": {},
+    "inferred_fields": [
+      "title"
+    ],
+    "fingerprint": "c88ecd433a78ab84b8c23ea6",
+    "dedup_key": "fp:c88ecd433a78ab84b8c23ea6:2026-12-29T03:00"
+  },
+  "detection": {
+    "verdict": "INCIDENT",
+    "severity": "SEV2",
+    "severity_rationale": "Confirmed major degradation, failed SLA/SLO, or widespread error spike with partial/manual workaround",
+    "domain": "schema_contract",
+    "detection_confidence": "high",
+    "recovered": false,
+    "windows": {
+      "baseline": "6 healthy sample(s)",
+      "current": "latest window"
+    },
+    "measurements": {
+      "baseline_mean": 6.05,
+      "baseline_std": 0.171,
+      "signal_value": 55.0,
+      "unit": "minutes",
+      "breached_records": 1,
+      "failed_runs": 1
+    },
+    "thresholds": {
+      "configured_threshold": 15.0,
+      "unit": "minutes"
+    },
+    "explanation": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+    "claims": [
+      {
+        "claim_id": "clm-det-1",
+        "text": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+        "kind": "detection",
+        "support_ids": [
+          "ev-007",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": false,
+        "validation_note": null
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "tl-1",
+      "event_time_utc": "2026-12-29T01:30:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.047836+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-001"
+      ]
+    },
+    {
+      "event_id": "tl-2",
+      "event_time_utc": "2026-12-29T01:40:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.047939+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-002"
+      ]
+    },
+    {
+      "event_id": "tl-3",
+      "event_time_utc": "2026-12-29T01:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.048028+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-003"
+      ]
+    },
+    {
+      "event_id": "tl-4",
+      "event_time_utc": "2026-12-29T02:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.048114+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=6.1 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-004"
+      ]
+    },
+    {
+      "event_id": "tl-5",
+      "event_time_utc": "2026-12-29T02:10:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.048198+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=6.3 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-005"
+      ]
+    },
+    {
+      "event_id": "tl-6",
+      "event_time_utc": "2026-12-29T02:20:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.048284+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Healthy baseline lag_mins=5.9 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-006"
+      ]
+    },
+    {
+      "event_id": "tl-8",
+      "event_time_utc": "2026-12-29T02:30:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.049206+00:00",
+      "kind": "last_healthy",
+      "entity": "proc_zeta_42",
+      "summary": "Last healthy execution ok | status=succeeded",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-008"
+      ]
+    },
+    {
+      "event_id": "tl-12",
+      "event_time_utc": "2026-12-29T02:38:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.051524+00:00",
+      "kind": "change",
+      "entity": "tbl_omega_77",
+      "summary": "Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-012"
+      ]
+    },
+    {
+      "event_id": "tl-13",
+      "event_time_utc": "2026-12-29T02:40:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.052312+00:00",
+      "kind": "observation",
+      "entity": "tbl_omega_77",
+      "summary": "Drift: column 'zone_tag_alpha' missing in payload | status=warning",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-013"
+      ]
+    },
+    {
+      "event_id": "tl-15",
+      "event_time_utc": "2026-12-29T02:48:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.054242+00:00",
+      "kind": "last_healthy",
+      "entity": "sa-kappa-91",
+      "summary": "Read ALLOWED on tbl_omega_77 | result=ALLOWED",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-015"
+      ]
+    },
+    {
+      "event_id": "tl-14",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.053190+00:00",
+      "kind": "first_failure",
+      "entity": "proc_zeta_42",
+      "summary": "2026-12-28T22:50:00-04:00 ERROR service=proc_zeta_42 SchemaMismatchError: missing required column 'zone_tag_alpha' reading tbl_omega_77",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-014"
+      ]
+    },
+    {
+      "event_id": "tl-9",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.049260+00:00",
+      "kind": "propagation",
+      "entity": "proc_zeta_42",
+      "summary": "Execution failed: schema mismatch | status=failed",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-009"
+      ]
+    },
+    {
+      "event_id": "tl-7",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.048368+00:00",
+      "kind": "propagation",
+      "entity": "proc_zeta_42",
+      "summary": "Observed lag_mins=55.0 minutes (threshold=15.0 minutes, sustained 18m) | status=breached | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-007"
+      ]
+    },
+    {
+      "event_id": "tl-alert",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.044488+00:00",
+      "kind": "alert",
+      "entity": "proc_zeta_42",
+      "summary": "Alert received: rpt_delta_19 output delayed",
+      "ordering_basis": "tied",
+      "evidence_ids": []
+    },
+    {
+      "event_id": "tl-10",
+      "event_time_utc": null,
+      "observed_at_utc": "2026-12-29T05:03:28.050285+00:00",
+      "kind": "observation",
+      "entity": "rpt_delta_19",
+      "summary": "proc_zeta_42 produces rpt_delta_19 | from=proc_zeta_42 | to=rpt_delta_19 | relation=job_produces_table | ordering_basis=observed",
+      "ordering_basis": "inferred",
+      "evidence_ids": [
+        "ev-010"
+      ]
+    },
+    {
+      "event_id": "tl-11",
+      "event_time_utc": null,
+      "observed_at_utc": "2026-12-29T05:03:28.050370+00:00",
+      "kind": "observation",
+      "entity": "proc_zeta_42",
+      "summary": "tbl_omega_77 feeds proc_zeta_42 | from=tbl_omega_77 | to=proc_zeta_42 | relation=dataset_feeds_job | ordering_basis=observed",
+      "ordering_basis": "inferred",
+      "evidence_ids": [
+        "ev-011"
+      ]
+    }
+  ],
+  "dependencies": {
+    "nodes": [
+      {
+        "node_id": "proc_zeta_42",
+        "label": "proc_zeta_42",
+        "kind": "service",
+        "status": "failed",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003",
+          "ev-004",
+          "ev-005",
+          "ev-006",
+          "ev-007",
+          "ev-008",
+          "ev-009",
+          "ev-010",
+          "ev-011",
+          "ev-014"
+        ]
+      },
+      {
+        "node_id": "rpt_delta_19",
+        "label": "rpt_delta_19",
+        "kind": "table",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "node_id": "tbl_omega_77",
+        "label": "tbl_omega_77",
+        "kind": "dataset",
+        "status": "failed",
+        "evidence_ids": [
+          "ev-011",
+          "ev-012",
+          "ev-013"
+        ]
+      },
+      {
+        "node_id": "sa-kappa-91",
+        "label": "sa-kappa-91",
+        "kind": "service",
+        "status": "healthy",
+        "evidence_ids": [
+          "ev-015"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-1",
+        "source": "proc_zeta_42",
+        "target": "rpt_delta_19",
+        "relation": "job_produces_table",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "edge_id": "edge-2",
+        "source": "tbl_omega_77",
+        "target": "proc_zeta_42",
+        "relation": "dataset_feeds_job",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      }
+    ],
+    "upstream_triggers": [
+      "tbl_omega_77"
+    ],
+    "downstream_exposure": [],
+    "has_cycle": false,
+    "cycle_nodes": []
+  },
+  "diagnosis": {
+    "what_failed": "lag_mins breached expected healthy behavior on proc_zeta_42",
+    "where": "proc_zeta_42",
+    "when": "2026-12-29T02:50:00+00:00",
+    "why": "tbl_omega_77 (schema_contracts): Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+    "trigger": "tbl_omega_77: Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+    "underlying_mechanism": "tbl_omega_77 (schema_contracts): Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+    "downstream_symptoms": [
+      "rpt_delta_19 output delayed"
+    ],
+    "causal_chain": [
+      "Change: tbl_omega_77 — Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zo",
+      "First failure: proc_zeta_42 — 2026-12-28T22:50:00-04:00 ERROR service=proc_zeta_42 SchemaMismatchError: missing required column 'zone_tag_alpha' reading tbl_omega_77",
+      "Alert: rpt_delta_19 output delayed"
+    ],
+    "root_cause": "tbl_omega_77 (schema_contracts): Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+    "confirmed_blast_radius": [
+      "proc_zeta_42"
+    ],
+    "possible_blast_radius": [],
+    "alternatives": [
+      {
+        "hypothesis_id": "hyp-1",
+        "statement": "tbl_omega_77 (schema_contracts): Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+        "domain": "schema_contract",
+        "predicted_observations": [
+          "Authoritative signals in schema_contracts, data_quality, logs align temporally with first failure"
+        ],
+        "disconfirming_tests": [
+          "Check whether schema_contract source records show unchanged/allowed state during failure window"
+        ],
+        "missing_facts": [],
+        "support_ids": [
+          "ev-009",
+          "ev-012",
+          "ev-014"
+        ],
+        "counter_ids": [],
+        "status": "leading",
+        "rationale": "Score 14.00 from 3 unique raw observation(s); 0 contradicting observation(s).",
+        "score": 14.0
+      },
+      {
+        "hypothesis_id": "hyp-2",
+        "statement": "Ruled-out candidate: identity_permissions_connectivity (contradicted by direct current observations)",
+        "domain": "identity_permissions_connectivity",
+        "predicted_observations": [],
+        "disconfirming_tests": [],
+        "missing_facts": [],
+        "support_ids": [],
+        "counter_ids": [
+          "ev-015"
+        ],
+        "status": "disproved",
+        "rationale": "Disproved by 1 current-run observation(s) (e.g. unchanged/allowed/unrelated control).",
+        "score": 0.0
+      }
+    ],
+    "detection_confidence": "high",
+    "cause_confidence": "high",
+    "confidence_rationale": "Direct authoritative evidence corroborated across 3 independent source types (job_status, logs, schema_contracts) with no major unresolved conflict (duplicates excluded).",
+    "missing_evidence": [],
+    "next_safe_reads": [
+      "Monitor next healthy execution window and confirm SLO stability"
+    ],
+    "what_changed": [
+      {
+        "dimension": "Execution state",
+        "last_healthy": "Healthy baseline lag_mins=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | basel",
+        "first_failing": "2026-12-28T22:50:00-04:00 ERROR service=proc_zeta_42 SchemaMismatchError: missing required column 'zone_tag_alpha' readi",
+        "delta": "Healthy -> Failed",
+        "evidence_ids": [
+          "ev-001",
+          "ev-014"
+        ]
+      },
+      {
+        "dimension": "Earliest relevant change",
+        "last_healthy": "Prior baseline configuration/contract",
+        "first_failing": "Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zo",
+        "delta": "Observed change on tbl_omega_77",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      }
+    ],
+    "what_would_change_conclusion": [
+      "An unaffected control execution under identical conditions or evidence refuting the earliest observed change."
+    ],
+    "claims": [
+      {
+        "claim_id": "clm-det-1",
+        "text": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+        "kind": "detection",
+        "support_ids": [
+          "ev-007",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-diagnosis-1",
+        "text": "tbl_omega_77 (schema_contracts): Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+        "kind": "diagnosis",
+        "support_ids": [
+          "ev-009",
+          "ev-012",
+          "ev-014"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-1",
+        "text": "last_healthy on proc_zeta_42: Healthy baseline lag_mins=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | thres",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-001"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-2",
+        "text": "last_healthy on proc_zeta_42: Healthy baseline lag_mins=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | thres",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-002"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-3",
+        "text": "last_healthy on proc_zeta_42: Healthy baseline lag_mins=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | thres",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-003"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-4",
+        "text": "last_healthy on proc_zeta_42: Healthy baseline lag_mins=6.1 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | thres",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-004"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      }
+    ]
+  },
+  "evidence_ledger": [
+    {
+      "evidence_id": "ev-001",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:2",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T01:30:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.047836+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.0,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "4e83aad9fbb175b7c0c6d95bc269bc2f323b1f5f3abadee8e2f774e192c07155",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T01:30:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "6.0",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=6.0 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-002",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:3",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T01:40:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.047939+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.2,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "2e9771626d7dc054bf4d24a0132ab38a32c762dd66b28b85ba5a5f55159f8eef",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T01:40:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "6.2",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=6.2 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-003",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:4",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T01:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.048028+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 5.8,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "8e5bb905c0d53ed8921f824ed69905667df2c23d0f2218fca6c877612d67bd91",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T01:50:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "5.8",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=5.8 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-004",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:5",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T02:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.048114+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=6.1 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.1,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "6fb4dbdb552475155dd6b22f0897af6dbf32692b8d2f68a80e0caab008eed633",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T02:00:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "6.1",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=6.1 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-005",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:6",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T02:10:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.048198+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=6.3 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.3,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "7db1b1462e0f494fcfef098eb30b401d2a1c1956164fe122394cf09e9f5fec78",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T02:10:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "6.3",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=6.3 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-006",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:7",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T02:20:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.048284+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline lag_mins=5.9 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 5.9,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "90a66703b8e6e17c371c91482f6a2998445f846246dfcd808506d992863f39e3",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T02:20:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "lag_mins",
+        "value": "5.9",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline lag_mins=5.9 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-007",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-01f4-ren/metrics_and_baselines.csv",
+      "record_range": "row:8",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T03:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.048368+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Observed lag_mins=55.0 minutes (threshold=15.0 minutes, sustained 18m) | status=breached | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 55.0,
+      "unit": "minutes",
+      "window": "current_15m",
+      "digest": "a9d1599bf1e1b1ff986d6698d890dc5b7e9149e001731f17ab1f385d8f084d2c",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T03:00:00+00:00",
+        "window": "current_15m",
+        "metric": "lag_mins",
+        "value": "55.0",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "6",
+        "status": "breached",
+        "message": "Observed lag_mins=55.0 minutes (threshold=15.0 minutes, sustained 18m)",
+        "persistence_minutes": "18"
+      }
+    },
+    {
+      "evidence_id": "ev-008",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "job_status",
+      "locator": "bundle:b-01f4-ren/job_status.json",
+      "record_range": "record:1",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-29T07:30:00+05:00",
+      "retrieval_time": "2026-12-29T05:03:28.049206+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "Last healthy execution ok | status=succeeded",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "33b4b951a1d59f8dab2462c45a1cf6014ab1225b80cfce8a67bd9e8e73498229",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-29T07:30:00+05:00",
+        "status": "succeeded",
+        "message": "Last healthy execution ok"
+      }
+    },
+    {
+      "evidence_id": "ev-009",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "job_status",
+      "locator": "bundle:b-01f4-ren/job_status.json",
+      "record_range": "record:2",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-28T22:50:00-04:00",
+      "retrieval_time": "2026-12-29T05:03:28.049260+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "Execution failed: schema mismatch | status=failed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "47058b012b940ac5aba422b409cbd48192c5885c5be78afb673f0f4d2814d5a7",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "proc_zeta_42",
+        "event_time": "2026-12-28T22:50:00-04:00",
+        "status": "failed",
+        "message": "Execution failed: schema mismatch"
+      }
+    },
+    {
+      "evidence_id": "ev-010",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "lineage",
+      "locator": "bundle:b-01f4-ren/lineage.json",
+      "record_range": "record:1",
+      "entity": "rpt_delta_19",
+      "event_time": null,
+      "retrieval_time": "2026-12-29T05:03:28.050285+00:00",
+      "tool_call_id": "tc-03",
+      "excerpt": "proc_zeta_42 produces rpt_delta_19 | from=proc_zeta_42 | to=rpt_delta_19 | relation=job_produces_table | ordering_basis=observed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "6dbeda80cff1fe08fd785a349b73c15a915d39d04092f618c7f40c320e3c1ad6",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "from": "proc_zeta_42",
+        "to": "rpt_delta_19",
+        "relation": "job_produces_table",
+        "ordering_basis": "observed",
+        "message": "proc_zeta_42 produces rpt_delta_19"
+      }
+    },
+    {
+      "evidence_id": "ev-011",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "lineage",
+      "locator": "bundle:b-01f4-ren/lineage.json",
+      "record_range": "record:2",
+      "entity": "proc_zeta_42",
+      "event_time": null,
+      "retrieval_time": "2026-12-29T05:03:28.050370+00:00",
+      "tool_call_id": "tc-03",
+      "excerpt": "tbl_omega_77 feeds proc_zeta_42 | from=tbl_omega_77 | to=proc_zeta_42 | relation=dataset_feeds_job | ordering_basis=observed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "e9d3ca2c6d99157e1641791455f51d31b214b0ea7a1ecdeb653e225b67ae5576",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "from": "tbl_omega_77",
+        "to": "proc_zeta_42",
+        "relation": "dataset_feeds_job",
+        "ordering_basis": "observed",
+        "message": "tbl_omega_77 feeds proc_zeta_42"
+      }
+    },
+    {
+      "evidence_id": "ev-012",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "schema_contracts",
+      "locator": "bundle:b-01f4-ren/schema_contracts.json",
+      "record_range": "record:1",
+      "entity": "tbl_omega_77",
+      "event_time": "2026-12-29T07:38:00+05:00",
+      "retrieval_time": "2026-12-29T05:03:28.051524+00:00",
+      "tool_call_id": "tc-04",
+      "excerpt": "Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha' | action=contract_change | added_fields=['zone_ref_new'] | removed_fields=['zone_tag_alpha']",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "22fa442810cbbf92bfe372a2ec52f637273ae1b3dc360bd2b2e78a9a175abe06",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "tbl_omega_77",
+        "event_time": "2026-12-29T07:38:00+05:00",
+        "action": "contract_change",
+        "removed_fields": [
+          "zone_tag_alpha"
+        ],
+        "added_fields": [
+          "zone_ref_new"
+        ],
+        "message": "Contract v4.0 -> v4.1 removed required field 'zone_tag_alpha'"
+      }
+    },
+    {
+      "evidence_id": "ev-013",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "data_quality",
+      "locator": "bundle:b-01f4-ren/data_quality.json",
+      "record_range": "record:1",
+      "entity": "tbl_omega_77",
+      "event_time": "2026-12-29T07:40:00+05:00",
+      "retrieval_time": "2026-12-29T05:03:28.052312+00:00",
+      "tool_call_id": "tc-05",
+      "excerpt": "Drift: column 'zone_tag_alpha' missing in payload | status=warning",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "ba717eb5fa80dc3a1ae4c9ce1205da2b2feb7852c34d871a2956adbce4592c6a",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "tbl_omega_77",
+        "event_time": "2026-12-29T07:40:00+05:00",
+        "status": "warning",
+        "message": "Drift: column 'zone_tag_alpha' missing in payload"
+      }
+    },
+    {
+      "evidence_id": "ev-014",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "logs",
+      "locator": "bundle:b-01f4-ren/logs.log",
+      "record_range": "line:1",
+      "entity": "proc_zeta_42",
+      "event_time": "2026-12-28T22:50:00-04:00",
+      "retrieval_time": "2026-12-29T05:03:28.053190+00:00",
+      "tool_call_id": "tc-06",
+      "excerpt": "2026-12-28T22:50:00-04:00 ERROR service=proc_zeta_42 SchemaMismatchError: missing required column 'zone_tag_alpha' reading tbl_omega_77",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "9397b46e60ca507cbb7e358c19d830317f038be858bbc6cf46311e0104737be5",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {}
+    },
+    {
+      "evidence_id": "ev-015",
+      "run_id": "run-7a3e5831ab0f",
+      "source_type": "access_audit",
+      "locator": "bundle:b-01f4-ren/access_audit.json",
+      "record_range": "record:1",
+      "entity": "sa-kappa-91",
+      "event_time": "2026-12-28T22:48:00-04:00",
+      "retrieval_time": "2026-12-29T05:03:28.054242+00:00",
+      "tool_call_id": "tc-07",
+      "excerpt": "Read ALLOWED on tbl_omega_77 | result=ALLOWED",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "275a0d89c4299427dc777e40a83dfe24ce142a6ae041ca34d0d36c319d2d40bf",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sa-kappa-91",
+        "event_time": "2026-12-28T22:48:00-04:00",
+        "result": "ALLOWED",
+        "message": "Read ALLOWED on tbl_omega_77"
+      }
+    }
+  ],
+  "memory_leads": [],
+  "memory_comparison": {
+    "enabled": true,
+    "extra_read_calls": 0,
+    "extra_elapsed_ms": 0.0,
+    "hypotheses_with_memory": [
+      "schema_contract (leading)",
+      "identity_permissions_connectivity (disproved)"
+    ],
+    "hypotheses_without_memory": [
+      "schema_contract (leading)",
+      "identity_permissions_connectivity (disproved)"
+    ],
+    "delta_note": "No historical memories available; identical hypotheses with and without memory."
+  },
+  "unavailable_sources": [],
+  "prompt_injection_flags": [],
+  "usage": {
+    "code_revision": "archive-2026-12-29-v1",
+    "prompt_version": "1.0.0",
+    "fixture_seed": "20261229",
+    "configured_model": null,
+    "returned_model": null,
+    "provider": "deterministic",
+    "llm_mode": "disabled",
+    "llm_outage_reason": null,
+    "parameters": {
+      "max_iterations": 6,
+      "max_read_calls": 20
+    },
+    "requested_seed": null,
+    "seed_honored": null,
+    "iterations": 2,
+    "read_calls": 7,
+    "model_calls": 0,
+    "tool_stats": [
+      {
+        "tool": "metrics_and_baselines",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "job_status",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "lineage",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "schema_contracts",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "data_quality",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "logs",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "access_audit",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      }
+    ],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "token_count_note": "Confirmed zero LLM calls (ALLOW_REMOTE_LLM=false or no GROQ_API_KEY)",
+    "elapsed_ms": 10.16,
+    "external_services": [],
+    "data_sent_summary": "None (local replay/deterministic)",
+    "stop_reason": "sufficient_corroborated_evidence",
+    "monitored_system_writes": 0
+  },
+  "approval_package": null,
+  "error_message": null
+}

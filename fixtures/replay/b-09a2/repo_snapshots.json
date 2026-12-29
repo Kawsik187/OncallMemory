@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "parcel-router-app",
+    "event_time": "2026-12-29T02:40:00+00:00",
+    "diff": "+ hub = map.get(k); hub.code()",
+    "message": "Recent commit removed null check before hub.code() causing NullPointerException"
+  }
+]

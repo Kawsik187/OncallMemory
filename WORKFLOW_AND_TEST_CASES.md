@@ -311,17 +311,18 @@ Mitigate the outage from Test Case 1 and permanently retain the solution into Hi
 ```powershell
 curl.exe -s -X POST http://localhost:8000/api/incidents/resolve `
   -H "Content-Type: application/json" `
-  -d '{\"incident_title\":\"Elasticsearch CircuitBreakingException on Query Node\",\"service\":\"search-indexer\",\"root_cause\":\"Unbounded aggregations on unindexed field payload.details saturated JVM heap\",\"fix_description\":\"Set indices.breaker.total.use_real_memory: false and clamped terms aggregation max_size=50\",\"outcome\":\"WORKED\"}'
+  -d '{\"title\":\"Elasticsearch CircuitBreakingException on Query Node\",\"service\":\"search-indexer\",\"root_cause\":\"Unbounded aggregations on unindexed field payload.details saturated JVM heap\",\"fix\":\"Set indices.breaker.total.use_real_memory: false and clamped terms aggregation max_size=50\",\"outcome\":\"WORKED\"}'
 ```
 
 #### Expected Outcome:
-* Modal displays green celebration card: *"Incident Resolution Retained into Hindsight Memory Bank 'oncall-memory'!"*.
+* Modal displays green celebration card: *"Knowledge Persisted in Hindsight!"*.
 * HTTP Response:
   ```json
   {
-    "status": "retained",
+    "success": true,
+    "message": "Retained experience in 'oncall-memory' successfully",
     "bank_id": "oncall-memory",
-    "retained_text": "[<CURRENT_DATE>] INCIDENT: Elasticsearch CircuitBreakingException on Query Node | SERVICE: search-indexer | ROOT CAUSE: Unbounded aggregations on unindexed field payload.details saturated JVM heap | FIX (WORKED): Set indices.breaker.total.use_real_memory: false and clamped terms aggregation max_size=50"
+    "retained_content": "[<CURRENT_DATE>] INCIDENT: Elasticsearch CircuitBreakingException on Query Node | SERVICE: search-indexer | ROOT CAUSE: Unbounded aggregations on unindexed field payload.details saturated JVM heap | FIX (WORKED): Set indices.breaker.total.use_real_memory: false and clamped terms aggregation max_size=50"
   }
   ```
 * The memory is immediately committed to the persistent Docker volume.
@@ -491,10 +492,10 @@ The UI renders a 2-column systemic post-mortem analysis:
 | Endpoint | Method | Purpose | Key Payload Fields |
 |---|---|---|---|
 | `/api/health` | `GET` | System & Bank Connectivity | *None* |
-| `/api/presets` | `GET` | Retrieve 8 Demo Scenarios | *None* |
+| `/api/presets` | `GET` | Retrieve 10 Demo Scenarios | *None* |
 | `/api/incidents/analyze` | `POST` | Triage & Memory Recall | `title`, `service`, `description`, `symptoms`, `error_logs` |
 | `/api/incidents/compare` | `POST` | With vs. Without Memory | `title`, `service`, `description`, `symptoms`, `error_logs` |
-| `/api/incidents/resolve` | `POST` | Retain Solution into Bank | `incident_title`, `service`, `root_cause`, `fix_description`, `outcome` |
+| `/api/incidents/resolve` | `POST` | Retain Solution into Bank | `title`, `service`, `root_cause`, `fix`, `outcome` |
 | `/api/incidents/reflect` | `POST` | Deep Systemic Reflection | `title`, `service`, `description`, `symptoms`, `error_logs` |
 | `/api/seed` | `POST` | Seed 12 Historical Outages | *None* |
 

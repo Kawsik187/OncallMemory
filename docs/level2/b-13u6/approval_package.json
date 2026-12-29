@@ -1,0 +1,429 @@
+{
+  "identity": {
+    "schema_version": "1.0.0",
+    "package_id": "pkg-run-48c4bbe4b71d-1",
+    "revision": 1,
+    "run_id": "run-48c4bbe4b71d",
+    "generated_at_utc": "2026-12-29T05:03:28.171267+00:00",
+    "input_digest": "a561436e86a619f216503945f88520d734f0827c8180ce4b554b3d2938df73f0",
+    "evidence_snapshot_digest": "a7abe4155f4db8375d1cc2fe3f78b8728b13c2b07cf4d113366cb190b8455f34",
+    "package_digest": "996bed1fba099d6c742abb089747bacc08eaa8c1de415c3309ba81abf6050424"
+  },
+  "investigation": {
+    "signal": {
+      "alert_text": "Intermittent slowness reported on opaque-svc-z",
+      "title": "Intermittent slowness reported on opaque-svc-z",
+      "service": "opaque-svc-z",
+      "resource": null,
+      "environment": null,
+      "event_id": null,
+      "source": null,
+      "event_time": "2026-12-29T03:00:00+00:00",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "received_at_utc": "2026-12-29T05:03:28.166377+00:00",
+      "metric": null,
+      "value": null,
+      "unit": null,
+      "threshold": null,
+      "trace_id": null,
+      "job_id": null,
+      "description": "",
+      "symptoms": "",
+      "error_logs": "",
+      "attributes": {},
+      "inferred_fields": [
+        "title"
+      ],
+      "fingerprint": "8057b0eceb426e38f115d8f5",
+      "dedup_key": "fp:8057b0eceb426e38f115d8f5:2026-12-29T03:00"
+    },
+    "source_mode": "replay",
+    "source_set_id": "b-13u6",
+    "detection": {
+      "verdict": "INCONCLUSIVE",
+      "severity": "UNKNOWN",
+      "severity_rationale": "Insufficient evidence to assign severity reliably",
+      "domain": "unknown",
+      "detection_confidence": "unknown",
+      "recovered": false,
+      "windows": {
+        "baseline": "0 healthy sample(s)",
+        "current": "latest window"
+      },
+      "measurements": {
+        "baseline_mean": null,
+        "baseline_std": 0.0,
+        "signal_value": null,
+        "unit": null,
+        "breached_records": 0,
+        "failed_runs": 0
+      },
+      "thresholds": {
+        "configured_threshold": 1000.0,
+        "unit": null
+      },
+      "explanation": "Sparse or missing telemetry/baseline window; a missing source never proves health.",
+      "claims": [
+        {
+          "claim_id": "clm-det-gap",
+          "text": "Sparse or missing telemetry/baseline window; a missing source never proves health.",
+          "kind": "gap",
+          "support_ids": [],
+          "counter_ids": [],
+          "limitations": [
+            "Insufficient baseline samples"
+          ],
+          "validated": false,
+          "validation_note": null
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "event_id": "tl-1",
+        "event_time_utc": "2026-12-29T02:50:00+00:00",
+        "observed_at_utc": "2026-12-29T05:03:28.168112+00:00",
+        "kind": "observation",
+        "entity": "opaque-svc-z",
+        "summary": "Single sparse sample 800ms; missing baseline window | status=unknown | threshold=1000.0",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-001"
+        ]
+      },
+      {
+        "event_id": "tl-alert",
+        "event_time_utc": "2026-12-29T03:00:00+00:00",
+        "observed_at_utc": "2026-12-29T05:03:28.166377+00:00",
+        "kind": "alert",
+        "entity": "opaque-svc-z",
+        "summary": "Alert received: Intermittent slowness reported on opaque-svc-z",
+        "ordering_basis": "observed",
+        "evidence_ids": []
+      }
+    ],
+    "dependencies": {
+      "nodes": [
+        {
+          "node_id": "opaque-svc-z",
+          "label": "opaque-svc-z",
+          "kind": "service",
+          "status": "degraded",
+          "evidence_ids": [
+            "ev-001"
+          ]
+        }
+      ],
+      "edges": [],
+      "upstream_triggers": [],
+      "downstream_exposure": [],
+      "has_cycle": false,
+      "cycle_nodes": []
+    },
+    "diagnosis": {
+      "what_failed": "Intermittent slowness reported on opaque-svc-z breached expected healthy behavior on opaque-svc-z",
+      "where": "opaque-svc-z",
+      "when": "2026-12-29T03:00:00+00:00",
+      "why": "Insufficient direct mechanism evidence to confirm root cause",
+      "trigger": null,
+      "underlying_mechanism": null,
+      "downstream_symptoms": [
+        "Intermittent slowness reported on opaque-svc-z"
+      ],
+      "causal_chain": [
+        "Alert: Intermittent slowness reported on opaque-svc-z"
+      ],
+      "root_cause": null,
+      "confirmed_blast_radius": [],
+      "possible_blast_radius": [],
+      "alternatives": [
+        {
+          "hypothesis_id": "hyp-1",
+          "statement": "Undetermined root cause — insufficient differentiating evidence retrieved",
+          "domain": "unknown",
+          "predicted_observations": [],
+          "disconfirming_tests": [],
+          "missing_facts": [
+            "schema_contracts",
+            "access_audit",
+            "logs",
+            "deployments_config"
+          ],
+          "support_ids": [],
+          "counter_ids": [],
+          "status": "inconclusive",
+          "rationale": "No mechanism-specific evidence matched deduplicated raw records.",
+          "score": 0.0
+        }
+      ],
+      "detection_confidence": "unknown",
+      "cause_confidence": "unknown",
+      "confidence_rationale": "No direct mechanism evidence retrieved; root_cause intentionally left null to prevent speculation.",
+      "missing_evidence": [
+        "Source 'schema_contracts' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Source 'access_audit' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Source 'logs' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Source 'deployments_config' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Additional direct records from 'job_status' covering pre-failure and failure windows.",
+        "Additional direct records from 'lineage' covering pre-failure and failure windows."
+      ],
+      "next_safe_reads": [
+        "Source 'schema_contracts' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Source 'access_audit' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+        "Source 'logs' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00."
+      ],
+      "what_changed": [],
+      "what_would_change_conclusion": [
+        "Restoring access to unavailable source 'schema_contracts' and inspecting changes prior to the alert.",
+        "Restoring access to unavailable source 'access_audit' and inspecting changes prior to the alert."
+      ],
+      "claims": [
+        {
+          "claim_id": "clm-det-gap",
+          "text": "Sparse or missing telemetry/baseline window; a missing source never proves health.",
+          "kind": "gap",
+          "support_ids": [],
+          "counter_ids": [],
+          "limitations": [
+            "Insufficient baseline samples"
+          ],
+          "validated": true,
+          "validation_note": "Gap statement"
+        },
+        {
+          "claim_id": "clm-gap-1",
+          "text": "Insufficient direct mechanism evidence to confirm a root cause; abstain until missing sources are inspected.",
+          "kind": "gap",
+          "support_ids": [],
+          "counter_ids": [],
+          "limitations": [
+            "No direct mechanism evidence retrieved; root_cause intentionally left null to prevent speculation."
+          ],
+          "validated": true,
+          "validation_note": "Gap statement"
+        },
+        {
+          "claim_id": "clm-tl-1",
+          "text": "observation on opaque-svc-z: Single sparse sample 800ms; missing baseline window | status=unknown | threshold=1000.0",
+          "kind": "timeline",
+          "support_ids": [
+            "ev-001"
+          ],
+          "counter_ids": [],
+          "limitations": [],
+          "validated": true,
+          "validation_note": "Structurally and semantically validated against current-run ledger"
+        }
+      ]
+    },
+    "evidence_ledger": [
+      {
+        "evidence_id": "ev-001",
+        "run_id": "run-48c4bbe4b71d",
+        "source_type": "metrics_and_baselines",
+        "locator": "bundle:b-13u6/metrics_and_baselines.csv",
+        "record_range": "row:2",
+        "entity": "opaque-svc-z",
+        "event_time": "2026-12-29T02:50:00+00:00",
+        "retrieval_time": "2026-12-29T05:03:28.168112+00:00",
+        "tool_call_id": "tc-01",
+        "excerpt": "Single sparse sample 800ms; missing baseline window | status=unknown | threshold=1000.0",
+        "measured_value": 800.0,
+        "unit": "ms",
+        "window": "sparse",
+        "digest": "791dbcdb0e48b438d21cd7d19e9f54d90f52285839599de24664eb611f1a56b1",
+        "provenance": "raw",
+        "derived_from": [],
+        "computation": null,
+        "is_duplicate_of": null,
+        "attributes": {
+          "entity": "opaque-svc-z",
+          "event_time": "2026-12-29T02:50:00+00:00",
+          "window": "sparse",
+          "metric": "latency_ms",
+          "value": "800.0",
+          "unit": "ms",
+          "threshold": "1000.0",
+          "sample_count": "1",
+          "status": "unknown",
+          "message": "Single sparse sample 800ms; missing baseline window"
+        }
+      }
+    ],
+    "memory_leads": [],
+    "memory_comparison": {
+      "enabled": true,
+      "extra_read_calls": 0,
+      "extra_elapsed_ms": 0.0,
+      "hypotheses_with_memory": [
+        "unknown (inconclusive)"
+      ],
+      "hypotheses_without_memory": [
+        "unknown (inconclusive)"
+      ],
+      "delta_note": "No historical memories available; identical hypotheses with and without memory."
+    },
+    "gaps": [
+      "Source 'schema_contracts' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'access_audit' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'logs' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'deployments_config' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Additional direct records from 'job_status' covering pre-failure and failure windows.",
+      "Additional direct records from 'lineage' covering pre-failure and failure windows."
+    ],
+    "unavailable_sources": [
+      "schema_contracts",
+      "access_audit",
+      "logs",
+      "deployments_config"
+    ],
+    "prompt_injection_flags": [],
+    "trace_reference": "/api/v1/investigations/run-48c4bbe4b71d/events",
+    "usage": {
+      "code_revision": "archive-2026-12-29-v1",
+      "prompt_version": "1.0.0",
+      "fixture_seed": "20261229",
+      "configured_model": null,
+      "returned_model": null,
+      "provider": "deterministic",
+      "llm_mode": "disabled",
+      "llm_outage_reason": null,
+      "parameters": {
+        "max_iterations": 6,
+        "max_read_calls": 20
+      },
+      "requested_seed": null,
+      "seed_honored": null,
+      "iterations": 1,
+      "read_calls": 5,
+      "model_calls": 0,
+      "tool_stats": [
+        {
+          "tool": "metrics_and_baselines",
+          "calls": 1,
+          "failures": 0,
+          "unavailable": 0
+        },
+        {
+          "tool": "schema_contracts",
+          "calls": 1,
+          "failures": 0,
+          "unavailable": 1
+        },
+        {
+          "tool": "access_audit",
+          "calls": 1,
+          "failures": 0,
+          "unavailable": 1
+        },
+        {
+          "tool": "logs",
+          "calls": 1,
+          "failures": 0,
+          "unavailable": 1
+        },
+        {
+          "tool": "deployments_config",
+          "calls": 1,
+          "failures": 0,
+          "unavailable": 1
+        }
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "token_count_note": "Confirmed zero LLM calls (ALLOW_REMOTE_LLM=false or no GROQ_API_KEY)",
+      "elapsed_ms": 1.6,
+      "external_services": [],
+      "data_sent_summary": "None (local replay/deterministic)",
+      "stop_reason": "no_useful_new_reads",
+      "monitored_system_writes": 0
+    }
+  },
+  "proposal": {
+    "proposal_kind": "needs_evidence",
+    "recommended_intervention": null,
+    "why_addresses_mechanism": "Current evidence is weak, missing, or conflicting; proposing a speculative remediation would violate operational safety.",
+    "affected_resources": [
+      "opaque-svc-z"
+    ],
+    "prerequisites": [
+      "Restore access to missing evidence sources listed below"
+    ],
+    "reviewer_role": "oncall_lead",
+    "alternatives": [
+      "Gather missing read-only evidence before deciding",
+      "Escalate to owning service team for live inspection"
+    ],
+    "expected_impact": "Prevents speculative changes while resolving uncertainty.",
+    "risks": [
+      {
+        "risk": "Extended diagnosis duration while awaiting missing telemetry",
+        "likelihood": "medium",
+        "consequence": "medium",
+        "mitigation": "Prioritize the specific missing read requests below"
+      }
+    ],
+    "mitigations": [
+      "Escalate promptly if customer impact grows"
+    ],
+    "remaining_uncertainty": [
+      "Source 'schema_contracts' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'access_audit' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'logs' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Source 'deployments_config' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Additional direct records from 'job_status' covering pre-failure and failure windows.",
+      "Additional direct records from 'lineage' covering pre-failure and failure windows."
+    ],
+    "dependencies": [
+      "schema_contracts",
+      "access_audit",
+      "logs",
+      "deployments_config"
+    ],
+    "reversibility": "unknown",
+    "anticipated_downtime": "Unknown until root cause is confirmed",
+    "factual_premise_ids": [
+      "ev-001"
+    ],
+    "assumptions": [],
+    "unresolved_questions": [
+      "Restoring access to unavailable source 'schema_contracts' and inspecting changes prior to the alert.",
+      "Restoring access to unavailable source 'access_audit' and inspecting changes prior to the alert."
+    ],
+    "validation_plan": [],
+    "rollback_plan": {
+      "reversible": "unknown",
+      "previous_known_good_reference": null,
+      "triggers": [
+        "Any confirmed customer-facing outage escalation"
+      ],
+      "restoration_sequence": [
+        "Previous known-good state is unknown; create a verified recovery plan before any change"
+      ],
+      "data_reconciliation": "Not applicable until an intervention is scoped",
+      "post_rollback_checks": [
+        "Re-run read-only investigation once missing evidence arrives"
+      ],
+      "recovery_plan_note": "Human recovery plan required before executing any future intervention."
+    },
+    "human_steps_plain_language": [
+      "Collect missing read-only evidence: Source 'schema_contracts' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Collect missing read-only evidence: Source 'access_audit' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Collect missing read-only evidence: Source 'logs' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Collect missing read-only evidence: Source 'deployments_config' was unavailable for entity 'opaque-svc-z' in window around 2026-12-29T03:00:00+00:00.",
+      "Collect missing read-only evidence: Additional direct records from 'job_status' covering pre-failure and failure windows.",
+      "Collect missing read-only evidence: Additional direct records from 'lineage' covering pre-failure and failure windows."
+    ],
+    "advisory_only": true,
+    "execution_enabled": false
+  },
+  "review": {
+    "status": "NEEDS_EVIDENCE",
+    "reviewer_role": "oncall_lead",
+    "allowed_decisions": [],
+    "advisory_only": true,
+    "execution_enabled": false,
+    "decision_history": []
+  }
+}

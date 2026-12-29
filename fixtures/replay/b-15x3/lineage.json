@@ -1,0 +1,23 @@
+[
+  {
+    "from": "svc-cycle-a",
+    "to": "svc-cycle-b",
+    "relation": "service_calls_dependency",
+    "ordering_basis": "observed",
+    "message": "svc-cycle-a calls svc-cycle-b"
+  },
+  {
+    "from": "svc-cycle-b",
+    "to": "svc-cycle-c",
+    "relation": "service_calls_dependency",
+    "ordering_basis": "inferred",
+    "message": "svc-cycle-b calls svc-cycle-c"
+  },
+  {
+    "from": "svc-cycle-c",
+    "to": "svc-cycle-a",
+    "relation": "service_calls_dependency",
+    "ordering_basis": "inferred",
+    "message": "cycle edge back to svc-cycle-a"
+  }
+]

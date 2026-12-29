@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "cr-label-gen",
+    "event_time": "2026-12-29T02:42:00+00:00",
+    "action": "config_change",
+    "message": "GCP Cloud Run service config updated: request_timeout 60s -> 5s and max-instances 20 -> 2"
+  }
+]

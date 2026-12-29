@@ -1,0 +1,2 @@
+entity,event_time,window,metric,value,unit,threshold,sample_count,status,message
+opaque-svc-z,2026-12-29T02:50:00+00:00,sparse,latency_ms,800.0,ms,1000.0,1,unknown,Single sparse sample 800ms; missing baseline window

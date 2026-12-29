@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "regional-summary-job",
+    "event_time": "2026-12-29T02:30:00+00:00",
+    "status": "succeeded",
+    "message": "Last healthy run succeeded"
+  },
+  {
+    "entity": "regional-summary-job",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "status": "failed",
+    "message": "Run failed: authorization denied reading upstream dataset"
+  }
+]

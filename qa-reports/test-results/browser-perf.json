@@ -1,0 +1,15 @@
+{
+  "domContentLoadedMs": 1091,
+  "loadMs": 1091,
+  "paints": [
+    {
+      "name": "first-paint",
+      "startTime": 1176
+    },
+    {
+      "name": "first-contentful-paint",
+      "startTime": 1508
+    }
+  ],
+  "lcpMs": 1508
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "entity": "svc-regional-reader",
+    "event_time": "2026-12-29T02:44:00+00:00",
+    "action": "role_revoked",
+    "result": "REVOKED",
+    "permission": "roles/bigquery.dataViewer",
+    "message": "IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2"
+  },
+  {
+    "entity": "svc-regional-reader",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "action": "read_attempt",
+    "result": "PERMISSION_DENIED",
+    "permission": "bigquery.tables.getData",
+    "message": "ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2"
+  }
+]

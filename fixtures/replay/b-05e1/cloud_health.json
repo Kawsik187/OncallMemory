@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "cr-label-gen",
+    "event_time": "2026-12-29T02:46:00+00:00",
+    "status": "degraded",
+    "message": "Cloud Run quota limit reached: max-instances=2 capped scaling; request_timeout set to 5s"
+  }
+]

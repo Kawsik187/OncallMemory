@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "sort-throughput-svc",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "status": "succeeded",
+    "message": "All jobs succeeded; seasonal cadence within normal baseline distribution"
+  },
+  {
+    "entity": "sort-throughput-svc",
+    "event_time": "2026-12-29T02:58:00+00:00",
+    "status": "succeeded",
+    "message": "Zero errors, zero SLO impact"
+  }
+]

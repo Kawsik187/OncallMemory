@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "hub_manifest_v2",
+    "event_time": "2026-12-29T02:38:00+00:00",
+    "action": "contract_change",
+    "removed_fields": [
+      "hub_region_code"
+    ],
+    "added_fields": [
+      "region_id_v2"
+    ],
+    "message": "Schema contract v2.3 -> v2.4 removed required field 'hub_region_code' and added 'region_id_v2'"
+  }
+]

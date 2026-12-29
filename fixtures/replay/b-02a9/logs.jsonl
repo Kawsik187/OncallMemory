@@ -1,0 +1,1 @@
+{"entity": "regional-summary-job", "event_time": "2026-12-29T02:50:00+00:00", "status": "ERROR", "message": "HTTP 403 PERMISSION_DENIED: Access Denied reading table hub_manifest_v2 with principal svc-regional-reader"}

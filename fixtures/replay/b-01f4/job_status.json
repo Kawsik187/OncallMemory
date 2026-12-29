@@ -1,0 +1,26 @@
+[
+  {
+    "entity": "regional-summary-job",
+    "event_time": "2026-12-29T02:30:00+00:00",
+    "status": "succeeded",
+    "message": "Last healthy run succeeded (row_count=41200)"
+  },
+  {
+    "entity": "regional-summary-job",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "status": "failed",
+    "message": "Run failed with exit code 1: schema mismatch during transform"
+  },
+  {
+    "entity": "regional-summary-job",
+    "event_time": "2026-12-29T02:56:00+00:00",
+    "status": "failed",
+    "message": "Retry 1 failed with missing required column"
+  },
+  {
+    "entity": "east-summary-control",
+    "event_time": "2026-12-29T02:52:00+00:00",
+    "status": "succeeded",
+    "message": "Healthy control job using unchanged v1 contract succeeded on same deployment"
+  }
+]

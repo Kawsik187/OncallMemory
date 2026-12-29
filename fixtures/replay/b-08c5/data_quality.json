@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "partner_scan_feed",
+    "event_time": "2026-12-29T02:46:00+00:00",
+    "status": "failed",
+    "message": "Data quality breach: null_rate 62% on postal_code and 18% duplicate primary keys in partner_scan_feed"
+  }
+]

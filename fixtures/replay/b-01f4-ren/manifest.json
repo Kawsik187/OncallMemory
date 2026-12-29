@@ -1,0 +1,54 @@
+{
+  "manifest_version": "1.0",
+  "bundle_id": "b-01f4-ren",
+  "description": "Opaque renamed invariance bundle",
+  "fixture_seed": "20261229",
+  "time_range": {
+    "start": "2026-12-29T01:00:00+00:00",
+    "end": "2026-12-29T03:30:00+00:00"
+  },
+  "sources": {
+    "access_audit": {
+      "path": "access_audit.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "data_quality": {
+      "path": "data_quality.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "logs": {
+      "path": "logs.log",
+      "format": "log",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "schema_contracts": {
+      "path": "schema_contracts.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "job_status": {
+      "path": "job_status.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "lineage": {
+      "path": "lineage.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "metrics_and_baselines": {
+      "path": "metrics_and_baselines.csv",
+      "format": "csv",
+      "available": true,
+      "schema_version": "1.0"
+    }
+  }
+}

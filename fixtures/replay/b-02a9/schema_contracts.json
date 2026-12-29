@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "hub_manifest_v2",
+    "event_time": "2026-12-29T02:00:00+00:00",
+    "action": "unchanged",
+    "message": "Schema contract v2.3 unchanged; zero field removals or renames"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "sql-margin-agg",
+    "event_time": "2026-12-29T02:48:00+00:00",
+    "error_code": "22012",
+    "message": "SQL error: division by zero in SELECT rev / total_qty during transformation query (missing NULLIF)"
+  }
+]

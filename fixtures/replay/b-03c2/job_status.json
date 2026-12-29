@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "dag-nightly-recon",
+    "event_time": "2026-12-29T02:20:00+00:00",
+    "status": "succeeded",
+    "message": "Previous DAG run succeeded"
+  },
+  {
+    "entity": "dag-nightly-recon",
+    "event_time": "2026-12-29T02:45:00+00:00",
+    "status": "failed",
+    "message": "Airflow DAG task retry exhausted (max_retries=3); upstream dependency sensor timed out"
+  }
+]

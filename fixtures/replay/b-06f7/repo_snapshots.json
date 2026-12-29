@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "edge-lb-west",
+    "event_time": "2026-12-29T02:45:00+00:00",
+    "diff": "- backend_port = 8080\n+ backend_port = 9090",
+    "message": "Infra diff changed backend_port from 8080 to 9090 in load balancer module"
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "code_revision": "archive-2026-12-29-v1",
+  "prompt_version": "1.0.0",
+  "fixture_seed": "20261229",
+  "configured_model": null,
+  "returned_model": null,
+  "provider": "deterministic",
+  "llm_mode": "disabled",
+  "llm_outage_reason": null,
+  "parameters": {
+    "max_iterations": 6,
+    "max_read_calls": 20
+  },
+  "requested_seed": null,
+  "seed_honored": null,
+  "iterations": 2,
+  "read_calls": 9,
+  "model_calls": 0,
+  "tool_stats": [
+    {
+      "tool": "metrics_and_baselines",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "job_status",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "lineage",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "schema_contracts",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "data_quality",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "logs",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "access_audit",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "deployments_config",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    },
+    {
+      "tool": "historical_incidents",
+      "calls": 1,
+      "failures": 0,
+      "unavailable": 0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "token_count_note": "Confirmed zero LLM calls (ALLOW_REMOTE_LLM=false or no GROQ_API_KEY)",
+  "elapsed_ms": 16.29,
+  "external_services": [],
+  "data_sent_summary": "None (local replay/deterministic)",
+  "stop_reason": "sufficient_corroborated_evidence",
+  "monitored_system_writes": 0
+}

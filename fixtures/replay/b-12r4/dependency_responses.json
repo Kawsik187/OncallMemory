@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "font-cdn-vendor",
+    "event_time": "2026-12-29T02:36:00+00:00",
+    "status_code": 503,
+    "message": "External dependency font-cdn-vendor returned HTTP 503 outage for 12 minutes"
+  }
+]

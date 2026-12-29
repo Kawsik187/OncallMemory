@@ -44,4 +44,12 @@ Thumbs.db
 .idea/
 hindsight-data/
 .pytest_cache/
+data/
+*.db
+*.db-wal
+*.db-shm
+.coverage
+htmlcov/
+qa-reports/traces/
 *.zip
+!docs/level2/**/export.zip

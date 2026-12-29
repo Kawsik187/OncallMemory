@@ -1,0 +1,8 @@
+entity,event_time,window,metric,value,unit,threshold,baseline_mean,baseline_std,sample_count,status,message,persistence_minutes
+regional-summary-job,2026-12-29T01:30:00+00:00,baseline_healthy,completion_delay_minutes,6.0,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T01:40:00+00:00,baseline_healthy,completion_delay_minutes,6.2,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=6.2 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T01:50:00+00:00,baseline_healthy,completion_delay_minutes,5.8,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=5.8 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T02:00:00+00:00,baseline_healthy,completion_delay_minutes,6.1,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=6.1 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T02:10:00+00:00,baseline_healthy,completion_delay_minutes,6.3,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=6.3 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T02:20:00+00:00,baseline_healthy,completion_delay_minutes,5.9,minutes,15.0,6.05,0.25,24,healthy,"Healthy baseline completion_delay_minutes=5.9 minutes (threshold=15.0 minutes, samples=24)",
+regional-summary-job,2026-12-29T03:00:00+00:00,current_15m,completion_delay_minutes,49.0,minutes,15.0,6.05,0.25,6,breached,"Observed completion_delay_minutes=49.0 minutes (threshold=15.0 minutes, sustained 18m)",18

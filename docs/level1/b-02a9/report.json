@@ -1,0 +1,1188 @@
+{
+  "run_id": "run-b1b1a3ff4a33",
+  "level": 1,
+  "state": "DIAGNOSIS_COMPLETE",
+  "source_mode": "replay",
+  "source_set_id": "b-02a9",
+  "created_at_utc": "2026-12-29T05:03:28.012064+00:00",
+  "updated_at_utc": "2026-12-29T05:03:28.023590+00:00",
+  "stop_reason": "sufficient_corroborated_evidence",
+  "signal": {
+    "alert_text": "Regional shipment summary is late",
+    "title": "Regional shipment summary is late",
+    "service": "regional-summary-job",
+    "resource": "regional_shipment_summary",
+    "environment": null,
+    "event_id": null,
+    "source": null,
+    "event_time": "2026-12-29T03:00:00+00:00",
+    "event_time_utc": "2026-12-29T03:00:00+00:00",
+    "received_at_utc": "2026-12-29T05:03:28.010948+00:00",
+    "metric": "completion_delay_minutes",
+    "value": 49.0,
+    "unit": "minutes",
+    "threshold": 15.0,
+    "trace_id": null,
+    "job_id": null,
+    "description": "",
+    "symptoms": "",
+    "error_logs": "",
+    "attributes": {},
+    "inferred_fields": [
+      "title"
+    ],
+    "fingerprint": "f4d2b861f860b73cbb445b97",
+    "dedup_key": "fp:f4d2b861f860b73cbb445b97:2026-12-29T03:00"
+  },
+  "detection": {
+    "verdict": "INCIDENT",
+    "severity": "SEV2",
+    "severity_rationale": "Confirmed major degradation, failed SLA/SLO, or widespread error spike with partial/manual workaround",
+    "domain": "identity_permissions_connectivity",
+    "detection_confidence": "high",
+    "recovered": false,
+    "windows": {
+      "baseline": "6 healthy sample(s)",
+      "current": "latest window"
+    },
+    "measurements": {
+      "baseline_mean": 6.05,
+      "baseline_std": 0.171,
+      "signal_value": 49.0,
+      "unit": "minutes",
+      "breached_records": 1,
+      "failed_runs": 1
+    },
+    "thresholds": {
+      "configured_threshold": 15.0,
+      "unit": "minutes"
+    },
+    "explanation": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+    "claims": [
+      {
+        "claim_id": "clm-det-1",
+        "text": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+        "kind": "detection",
+        "support_ids": [
+          "ev-007",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": false,
+        "validation_note": null
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "tl-1",
+      "event_time_utc": "2026-12-29T01:30:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.014753+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-001"
+      ]
+    },
+    {
+      "event_id": "tl-2",
+      "event_time_utc": "2026-12-29T01:40:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.014861+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-002"
+      ]
+    },
+    {
+      "event_id": "tl-3",
+      "event_time_utc": "2026-12-29T01:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.014958+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-003"
+      ]
+    },
+    {
+      "event_id": "tl-16",
+      "event_time_utc": "2026-12-29T02:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.020605+00:00",
+      "kind": "observation",
+      "entity": "hub_manifest_v2",
+      "summary": "Schema contract v2.3 unchanged; zero field removals or renames | action=unchanged",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-016"
+      ]
+    },
+    {
+      "event_id": "tl-4",
+      "event_time_utc": "2026-12-29T02:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.015046+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=6.1 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-004"
+      ]
+    },
+    {
+      "event_id": "tl-5",
+      "event_time_utc": "2026-12-29T02:10:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.015133+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=6.3 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-005"
+      ]
+    },
+    {
+      "event_id": "tl-6",
+      "event_time_utc": "2026-12-29T02:20:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.015222+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Healthy baseline completion_delay_minutes=5.9 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-006"
+      ]
+    },
+    {
+      "event_id": "tl-8",
+      "event_time_utc": "2026-12-29T02:30:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.016211+00:00",
+      "kind": "last_healthy",
+      "entity": "regional-summary-job",
+      "summary": "Last healthy run succeeded | status=succeeded",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-008"
+      ]
+    },
+    {
+      "event_id": "tl-13",
+      "event_time_utc": "2026-12-29T02:44:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.018895+00:00",
+      "kind": "change",
+      "entity": "svc-regional-reader",
+      "summary": "IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-013"
+      ]
+    },
+    {
+      "event_id": "tl-17",
+      "event_time_utc": "2026-12-29T02:46:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.021923+00:00",
+      "kind": "change",
+      "entity": "portal-theme-svc",
+      "summary": "Unrelated deployment dep-883 on portal-theme-svc; unrelated to regional-summary-job | deployment_id=dep-883",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-017"
+      ]
+    },
+    {
+      "event_id": "tl-14",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.018994+00:00",
+      "kind": "first_failure",
+      "entity": "svc-regional-reader",
+      "summary": "ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2 | action=read_attempt | result=PERMISSION_DENIED | permission=bigquery.tables.getData",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-014"
+      ]
+    },
+    {
+      "event_id": "tl-15",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.019803+00:00",
+      "kind": "propagation",
+      "entity": "regional-summary-job",
+      "summary": "HTTP 403 PERMISSION_DENIED: Access Denied reading table hub_manifest_v2 with principal svc-regional-reader | status=ERROR",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-015"
+      ]
+    },
+    {
+      "event_id": "tl-9",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.016275+00:00",
+      "kind": "propagation",
+      "entity": "regional-summary-job",
+      "summary": "Run failed: authorization denied reading upstream dataset | status=failed",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-009"
+      ]
+    },
+    {
+      "event_id": "tl-7",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.015309+00:00",
+      "kind": "propagation",
+      "entity": "regional-summary-job",
+      "summary": "Observed completion_delay_minutes=49.0 minutes (threshold=15.0 minutes, sustained 18m) | status=breached | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-007"
+      ]
+    },
+    {
+      "event_id": "tl-alert",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.010948+00:00",
+      "kind": "alert",
+      "entity": "regional-summary-job",
+      "summary": "Alert received: Regional shipment summary is late",
+      "ordering_basis": "tied",
+      "evidence_ids": []
+    },
+    {
+      "event_id": "tl-10",
+      "event_time_utc": null,
+      "observed_at_utc": "2026-12-29T05:03:28.017482+00:00",
+      "kind": "observation",
+      "entity": "regional-summary-job",
+      "summary": "hub_manifest_v2 feeds regional-summary-job | from=hub_manifest_v2 | to=regional-summary-job | relation=dataset_feeds_job | ordering_basis=observed",
+      "ordering_basis": "inferred",
+      "evidence_ids": [
+        "ev-010"
+      ]
+    },
+    {
+      "event_id": "tl-11",
+      "event_time_utc": null,
+      "observed_at_utc": "2026-12-29T05:03:28.017578+00:00",
+      "kind": "observation",
+      "entity": "regional_shipment_summary",
+      "summary": "regional-summary-job produces regional_shipment_summary | from=regional-summary-job | to=regional_shipment_summary | relation=job_produces_table | ordering_basis=observed",
+      "ordering_basis": "inferred",
+      "evidence_ids": [
+        "ev-011"
+      ]
+    },
+    {
+      "event_id": "tl-12",
+      "event_time_utc": null,
+      "observed_at_utc": "2026-12-29T05:03:28.017660+00:00",
+      "kind": "observation",
+      "entity": "hub_manifest_v2",
+      "summary": "svc-regional-reader reads hub_manifest_v2 | from=svc-regional-reader | to=hub_manifest_v2 | relation=identity_reads_dataset | ordering_basis=observed",
+      "ordering_basis": "inferred",
+      "evidence_ids": [
+        "ev-012"
+      ]
+    }
+  ],
+  "dependencies": {
+    "nodes": [
+      {
+        "node_id": "regional-summary-job",
+        "label": "regional-summary-job",
+        "kind": "service",
+        "status": "failed",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003",
+          "ev-004",
+          "ev-005",
+          "ev-006",
+          "ev-007",
+          "ev-008",
+          "ev-009",
+          "ev-010",
+          "ev-011",
+          "ev-015"
+        ]
+      },
+      {
+        "node_id": "hub_manifest_v2",
+        "label": "hub_manifest_v2",
+        "kind": "dataset",
+        "status": "changed",
+        "evidence_ids": [
+          "ev-010",
+          "ev-012",
+          "ev-016"
+        ]
+      },
+      {
+        "node_id": "regional_shipment_summary",
+        "label": "regional_shipment_summary",
+        "kind": "table",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
+        "node_id": "svc-regional-reader",
+        "label": "svc-regional-reader",
+        "kind": "identity",
+        "status": "failed",
+        "evidence_ids": [
+          "ev-012",
+          "ev-013",
+          "ev-014"
+        ]
+      },
+      {
+        "node_id": "portal-theme-svc",
+        "label": "portal-theme-svc",
+        "kind": "service",
+        "status": "unknown",
+        "evidence_ids": [
+          "ev-017"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-1",
+        "source": "hub_manifest_v2",
+        "target": "regional-summary-job",
+        "relation": "dataset_feeds_job",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-010"
+        ]
+      },
+      {
+        "edge_id": "edge-2",
+        "source": "regional-summary-job",
+        "target": "regional_shipment_summary",
+        "relation": "job_produces_table",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-011"
+        ]
+      },
+      {
+        "edge_id": "edge-3",
+        "source": "svc-regional-reader",
+        "target": "hub_manifest_v2",
+        "relation": "identity_reads_dataset",
+        "ordering_basis": "observed",
+        "evidence_ids": [
+          "ev-012"
+        ]
+      }
+    ],
+    "upstream_triggers": [
+      "hub_manifest_v2",
+      "svc-regional-reader"
+    ],
+    "downstream_exposure": [],
+    "has_cycle": false,
+    "cycle_nodes": []
+  },
+  "diagnosis": {
+    "what_failed": "completion_delay_minutes breached expected healthy behavior on regional-summary-job",
+    "where": "regional-summary-job",
+    "when": "2026-12-29T02:50:00+00:00",
+    "why": "svc-regional-reader (access_audit): IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+    "trigger": "svc-regional-reader: IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.data",
+    "underlying_mechanism": "svc-regional-reader (access_audit): IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+    "downstream_symptoms": [
+      "Regional shipment summary is late"
+    ],
+    "causal_chain": [
+      "Change: svc-regional-reader — IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission",
+      "First failure: svc-regional-reader — ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2 | action=read_attempt | result=PERMISSION_DENIED | per",
+      "Alert: Regional shipment summary is late"
+    ],
+    "root_cause": "svc-regional-reader (access_audit): IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+    "confirmed_blast_radius": [
+      "regional-summary-job",
+      "svc-regional-reader"
+    ],
+    "possible_blast_radius": [],
+    "alternatives": [
+      {
+        "hypothesis_id": "hyp-1",
+        "statement": "svc-regional-reader (access_audit): IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+        "domain": "identity_permissions_connectivity",
+        "predicted_observations": [
+          "Authoritative signals in access_audit, logs align temporally with first failure"
+        ],
+        "disconfirming_tests": [
+          "Check whether identity_permissions_connectivity source records show unchanged/allowed state during failure window"
+        ],
+        "missing_facts": [],
+        "support_ids": [
+          "ev-009",
+          "ev-013",
+          "ev-014",
+          "ev-015"
+        ],
+        "counter_ids": [],
+        "status": "leading",
+        "rationale": "Score 19.50 from 4 unique raw observation(s); 0 contradicting observation(s).",
+        "score": 19.5
+      },
+      {
+        "hypothesis_id": "hyp-2",
+        "statement": "Ruled-out candidate: schema_contract (contradicted by direct current observations)",
+        "domain": "schema_contract",
+        "predicted_observations": [],
+        "disconfirming_tests": [],
+        "missing_facts": [],
+        "support_ids": [],
+        "counter_ids": [
+          "ev-016"
+        ],
+        "status": "disproved",
+        "rationale": "Disproved by 1 current-run observation(s) (e.g. unchanged/allowed/unrelated control).",
+        "score": 0.0
+      },
+      {
+        "hypothesis_id": "hyp-3",
+        "statement": "Ruled-out candidate: infrastructure_change (contradicted by direct current observations)",
+        "domain": "infrastructure_change",
+        "predicted_observations": [],
+        "disconfirming_tests": [],
+        "missing_facts": [],
+        "support_ids": [],
+        "counter_ids": [
+          "ev-017"
+        ],
+        "status": "disproved",
+        "rationale": "Disproved by 1 current-run observation(s) (e.g. unchanged/allowed/unrelated control).",
+        "score": 0.0
+      }
+    ],
+    "detection_confidence": "high",
+    "cause_confidence": "high",
+    "confidence_rationale": "Direct authoritative evidence corroborated across 3 independent source types (access_audit, job_status, logs) with no major unresolved conflict (duplicates excluded).",
+    "missing_evidence": [],
+    "next_safe_reads": [
+      "Monitor next healthy execution window and confirm SLO stability"
+    ],
+    "what_changed": [
+      {
+        "dimension": "Execution state",
+        "last_healthy": "Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_m",
+        "first_failing": "ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2 | action=read_attempt | result=PER",
+        "delta": "Healthy -> Failed",
+        "evidence_ids": [
+          "ev-001",
+          "ev-014"
+        ]
+      },
+      {
+        "dimension": "Earliest relevant change",
+        "last_healthy": "Prior baseline configuration/contract",
+        "first_failing": "IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission",
+        "delta": "Observed change on svc-regional-reader",
+        "evidence_ids": [
+          "ev-013"
+        ]
+      }
+    ],
+    "what_would_change_conclusion": [
+      "An unaffected control execution under identical conditions or evidence refuting the earliest observed change."
+    ],
+    "claims": [
+      {
+        "claim_id": "clm-det-1",
+        "text": "Confirmed sustained breach or failed execution(s) (1 breached metric record(s), 1 failed run(s)).",
+        "kind": "detection",
+        "support_ids": [
+          "ev-007",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-diagnosis-1",
+        "text": "svc-regional-reader (access_audit): IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+        "kind": "diagnosis",
+        "support_ids": [
+          "ev-009",
+          "ev-013",
+          "ev-014",
+          "ev-015"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-1",
+        "text": "last_healthy on regional-summary-job: Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-001"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-2",
+        "text": "last_healthy on regional-summary-job: Healthy baseline completion_delay_minutes=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-002"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-3",
+        "text": "last_healthy on regional-summary-job: Healthy baseline completion_delay_minutes=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-003"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      },
+      {
+        "claim_id": "clm-tl-16",
+        "text": "observation on hub_manifest_v2: Schema contract v2.3 unchanged; zero field removals or renames | action=unchanged",
+        "kind": "timeline",
+        "support_ids": [
+          "ev-016"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      }
+    ]
+  },
+  "evidence_ledger": [
+    {
+      "evidence_id": "ev-001",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:2",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T01:30:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.014753+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.0,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "2bd9eedb93b6440bb7f0b427b938474082919f08d7abcb3f1af4ca2bee7384e2",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T01:30:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "6.0",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=6.0 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-002",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:3",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T01:40:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.014861+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=6.2 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.2,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "a8eb0e70c27d54a0f74c344ad5a0cf09715a67466547b4e883d567e25563d046",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T01:40:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "6.2",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=6.2 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-003",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:4",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T01:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.014958+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=5.8 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 5.8,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "72cce6af12a058306e5c938438d2fbeb9c92f4452834be0f00674cce519713ed",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T01:50:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "5.8",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=5.8 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-004",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:5",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.015046+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=6.1 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.1,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "06c67943306a342e4059882f722e677cfe4b7aa9bc57b1f7c680356ee95e2b52",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:00:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "6.1",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=6.1 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-005",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:6",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:10:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.015133+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=6.3 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 6.3,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "0a152a08e77ec868b09f7c41db173f718556e792cbde2b21c15673848f99c077",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:10:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "6.3",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=6.3 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-006",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:7",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:20:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.015222+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline completion_delay_minutes=5.9 minutes (threshold=15.0 minutes, samples=24) | status=healthy | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 5.9,
+      "unit": "minutes",
+      "window": "baseline_healthy",
+      "digest": "2ad0c19c91e8e14ea4266424302752098e6697e41094a5b24f5a2c9198d9f794",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:20:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "completion_delay_minutes",
+        "value": "5.9",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline completion_delay_minutes=5.9 minutes (threshold=15.0 minutes, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-007",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-02a9/metrics_and_baselines.csv",
+      "record_range": "row:8",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T03:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.015309+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Observed completion_delay_minutes=49.0 minutes (threshold=15.0 minutes, sustained 18m) | status=breached | baseline_mean=6.05 | baseline_std=0.25 | threshold=15.0",
+      "measured_value": 49.0,
+      "unit": "minutes",
+      "window": "current_15m",
+      "digest": "f6d80cd02d6c27ed3b620ca2663ac29e999c8d997e381b91568143596c7ad488",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T03:00:00+00:00",
+        "window": "current_15m",
+        "metric": "completion_delay_minutes",
+        "value": "49.0",
+        "unit": "minutes",
+        "threshold": "15.0",
+        "baseline_mean": "6.05",
+        "baseline_std": "0.25",
+        "sample_count": "6",
+        "status": "breached",
+        "message": "Observed completion_delay_minutes=49.0 minutes (threshold=15.0 minutes, sustained 18m)",
+        "persistence_minutes": "18"
+      }
+    },
+    {
+      "evidence_id": "ev-008",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "job_status",
+      "locator": "bundle:b-02a9/job_status.json",
+      "record_range": "record:1",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:30:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.016211+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "Last healthy run succeeded | status=succeeded",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "db4ca68250e71e83561f98976b86df0f98119c6b0ff791a9e4b82a4a5ff55183",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:30:00+00:00",
+        "status": "succeeded",
+        "message": "Last healthy run succeeded"
+      }
+    },
+    {
+      "evidence_id": "ev-009",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "job_status",
+      "locator": "bundle:b-02a9/job_status.json",
+      "record_range": "record:2",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.016275+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "Run failed: authorization denied reading upstream dataset | status=failed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "4ead0bf47abd75f7a0163af1645b869430aee0b1528a4d7c8facb55969addee3",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:50:00+00:00",
+        "status": "failed",
+        "message": "Run failed: authorization denied reading upstream dataset"
+      }
+    },
+    {
+      "evidence_id": "ev-010",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "lineage",
+      "locator": "bundle:b-02a9/lineage.json",
+      "record_range": "record:1",
+      "entity": "regional-summary-job",
+      "event_time": null,
+      "retrieval_time": "2026-12-29T05:03:28.017482+00:00",
+      "tool_call_id": "tc-03",
+      "excerpt": "hub_manifest_v2 feeds regional-summary-job | from=hub_manifest_v2 | to=regional-summary-job | relation=dataset_feeds_job | ordering_basis=observed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "4dfc8e9d3e6d8a4096a311d2b3847256ac52567e7aa7f230392fff9076e34f5f",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "from": "hub_manifest_v2",
+        "to": "regional-summary-job",
+        "relation": "dataset_feeds_job",
+        "ordering_basis": "observed",
+        "message": "hub_manifest_v2 feeds regional-summary-job"
+      }
+    },
+    {
+      "evidence_id": "ev-011",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "lineage",
+      "locator": "bundle:b-02a9/lineage.json",
+      "record_range": "record:2",
+      "entity": "regional_shipment_summary",
+      "event_time": null,
+      "retrieval_time": "2026-12-29T05:03:28.017578+00:00",
+      "tool_call_id": "tc-03",
+      "excerpt": "regional-summary-job produces regional_shipment_summary | from=regional-summary-job | to=regional_shipment_summary | relation=job_produces_table | ordering_basis=observed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "645bed2098a6b9845fbaf12b41199ed4289e83d9384526a262327006943fcb34",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "from": "regional-summary-job",
+        "to": "regional_shipment_summary",
+        "relation": "job_produces_table",
+        "ordering_basis": "observed",
+        "message": "regional-summary-job produces regional_shipment_summary"
+      }
+    },
+    {
+      "evidence_id": "ev-012",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "lineage",
+      "locator": "bundle:b-02a9/lineage.json",
+      "record_range": "record:3",
+      "entity": "hub_manifest_v2",
+      "event_time": null,
+      "retrieval_time": "2026-12-29T05:03:28.017660+00:00",
+      "tool_call_id": "tc-03",
+      "excerpt": "svc-regional-reader reads hub_manifest_v2 | from=svc-regional-reader | to=hub_manifest_v2 | relation=identity_reads_dataset | ordering_basis=observed",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "82f0bb1aa54235a952eb63c68ba0c18d2d6a0a0f73b7047eb01ac24252920f84",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "from": "svc-regional-reader",
+        "to": "hub_manifest_v2",
+        "relation": "identity_reads_dataset",
+        "ordering_basis": "observed",
+        "message": "svc-regional-reader reads hub_manifest_v2"
+      }
+    },
+    {
+      "evidence_id": "ev-013",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "access_audit",
+      "locator": "bundle:b-02a9/access_audit.json",
+      "record_range": "record:1",
+      "entity": "svc-regional-reader",
+      "event_time": "2026-12-29T02:44:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.018895+00:00",
+      "tool_call_id": "tc-04",
+      "excerpt": "IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2 | action=role_revoked | result=REVOKED | permission=roles/bigquery.dataViewer",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "eb81efc3909ab05c518f084f8edfd11e3527795601ebee6dc1d31dd5cbaa79f4",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "svc-regional-reader",
+        "event_time": "2026-12-29T02:44:00+00:00",
+        "action": "role_revoked",
+        "result": "REVOKED",
+        "permission": "roles/bigquery.dataViewer",
+        "message": "IAM binding revoked roles/bigquery.dataViewer for svc-regional-reader on hub_manifest_v2"
+      }
+    },
+    {
+      "evidence_id": "ev-014",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "access_audit",
+      "locator": "bundle:b-02a9/access_audit.json",
+      "record_range": "record:2",
+      "entity": "svc-regional-reader",
+      "event_time": "2026-12-29T02:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.018994+00:00",
+      "tool_call_id": "tc-04",
+      "excerpt": "ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2 | action=read_attempt | result=PERMISSION_DENIED | permission=bigquery.tables.getData",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "2eff7ac0b3e0d426bee28b01bf1db3e04ea92866578d079a5eaf8e627f8b5d2c",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "svc-regional-reader",
+        "event_time": "2026-12-29T02:50:00+00:00",
+        "action": "read_attempt",
+        "result": "PERMISSION_DENIED",
+        "permission": "bigquery.tables.getData",
+        "message": "ACCESS DENIED (403 PERMISSION_DENIED) for svc-regional-reader reading hub_manifest_v2"
+      }
+    },
+    {
+      "evidence_id": "ev-015",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "logs",
+      "locator": "bundle:b-02a9/logs.jsonl",
+      "record_range": "line:1",
+      "entity": "regional-summary-job",
+      "event_time": "2026-12-29T02:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.019803+00:00",
+      "tool_call_id": "tc-05",
+      "excerpt": "HTTP 403 PERMISSION_DENIED: Access Denied reading table hub_manifest_v2 with principal svc-regional-reader | status=ERROR",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "d0b451e8b4796c23d002bdc81677ddc2a43b41b09878ec77e778a0311a3450d6",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "regional-summary-job",
+        "event_time": "2026-12-29T02:50:00+00:00",
+        "status": "ERROR",
+        "message": "HTTP 403 PERMISSION_DENIED: Access Denied reading table hub_manifest_v2 with principal svc-regional-reader"
+      }
+    },
+    {
+      "evidence_id": "ev-016",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "schema_contracts",
+      "locator": "bundle:b-02a9/schema_contracts.json",
+      "record_range": "record:1",
+      "entity": "hub_manifest_v2",
+      "event_time": "2026-12-29T02:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.020605+00:00",
+      "tool_call_id": "tc-06",
+      "excerpt": "Schema contract v2.3 unchanged; zero field removals or renames | action=unchanged",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "178e664d3b1a460f649b46c3762d0573287c4b2d1df67ba911f821f4298287cf",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "hub_manifest_v2",
+        "event_time": "2026-12-29T02:00:00+00:00",
+        "action": "unchanged",
+        "message": "Schema contract v2.3 unchanged; zero field removals or renames"
+      }
+    },
+    {
+      "evidence_id": "ev-017",
+      "run_id": "run-b1b1a3ff4a33",
+      "source_type": "deployments_config",
+      "locator": "bundle:b-02a9/deployments_config.json",
+      "record_range": "record:1",
+      "entity": "portal-theme-svc",
+      "event_time": "2026-12-29T02:46:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.021923+00:00",
+      "tool_call_id": "tc-07",
+      "excerpt": "Unrelated deployment dep-883 on portal-theme-svc; unrelated to regional-summary-job | deployment_id=dep-883",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "94d3a063f5cc79efb611ce2a2a1712c4ee89d405bff70d33e4dbb258349f4cac",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "portal-theme-svc",
+        "event_time": "2026-12-29T02:46:00+00:00",
+        "deployment_id": "dep-883",
+        "message": "Unrelated deployment dep-883 on portal-theme-svc; unrelated to regional-summary-job"
+      }
+    }
+  ],
+  "memory_leads": [],
+  "memory_comparison": {
+    "enabled": true,
+    "extra_read_calls": 0,
+    "extra_elapsed_ms": 0.0,
+    "hypotheses_with_memory": [
+      "identity_permissions_connectivity (leading)",
+      "schema_contract (disproved)",
+      "infrastructure_change (disproved)"
+    ],
+    "hypotheses_without_memory": [
+      "identity_permissions_connectivity (leading)",
+      "schema_contract (disproved)",
+      "infrastructure_change (disproved)"
+    ],
+    "delta_note": "No historical memories available; identical hypotheses with and without memory."
+  },
+  "unavailable_sources": [],
+  "prompt_injection_flags": [],
+  "usage": {
+    "code_revision": "archive-2026-12-29-v1",
+    "prompt_version": "1.0.0",
+    "fixture_seed": "20261229",
+    "configured_model": null,
+    "returned_model": null,
+    "provider": "deterministic",
+    "llm_mode": "disabled",
+    "llm_outage_reason": null,
+    "parameters": {
+      "max_iterations": 6,
+      "max_read_calls": 20
+    },
+    "requested_seed": null,
+    "seed_honored": null,
+    "iterations": 2,
+    "read_calls": 7,
+    "model_calls": 0,
+    "tool_stats": [
+      {
+        "tool": "metrics_and_baselines",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "job_status",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "lineage",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "access_audit",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "logs",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "schema_contracts",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "deployments_config",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      }
+    ],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "token_count_note": "Confirmed zero LLM calls (ALLOW_REMOTE_LLM=false or no GROQ_API_KEY)",
+    "elapsed_ms": 11.44,
+    "external_services": [],
+    "data_sent_summary": "None (local replay/deterministic)",
+    "stop_reason": "sufficient_corroborated_evidence",
+    "monitored_system_writes": 0
+  },
+  "approval_package": null,
+  "error_message": null
+}

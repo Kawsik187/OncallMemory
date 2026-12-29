@@ -1,0 +1,30 @@
+{
+  "manifest_version": "1.0",
+  "bundle_id": "b-01f4-dup10",
+  "description": "Synthetic bundle \u2014 duplicated logs (10x)",
+  "fixture_seed": "20261229",
+  "time_range": {
+    "start": "2026-12-29T01:00:00+00:00",
+    "end": "2026-12-29T03:30:00+00:00"
+  },
+  "sources": {
+    "metrics_and_baselines": {
+      "path": "metrics_and_baselines.csv",
+      "format": "csv",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "logs": {
+      "path": "logs.log",
+      "format": "log",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "schema_contracts": {
+      "path": "schema_contracts.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Unavailable for duplicate-confidence test"
+    }
+  }
+}

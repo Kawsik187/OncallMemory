@@ -93,10 +93,10 @@ docker compose ps
 ### Incident Resolution (`POST /api/incidents/resolve`)
 ```json
 {
-  "incident_title": "Postgres Connection Pool Saturation",
+  "title": "Postgres Connection Pool Saturation",
   "service": "order-service",
   "root_cause": "HikariCP connection leak in OrderPaymentProcessor",
-  "fix_description": "Added 2s circuit breaker and configured leakDetectionThreshold=2000ms",
+  "fix": "Added 2s circuit breaker and configured leakDetectionThreshold=2000ms",
   "outcome": "WORKED"
 }
 ```

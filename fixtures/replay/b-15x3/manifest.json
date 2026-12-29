@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0",
+  "bundle_id": "b-15x3",
+  "description": "Synthetic cyclic graph & clock skew resilience bundle",
+  "fixture_seed": "20261229",
+  "time_range": {
+    "start": "2026-12-29T01:00:00+00:00",
+    "end": "2026-12-29T03:30:00+00:00"
+  },
+  "sources": {
+    "metrics_and_baselines": {
+      "path": "metrics_and_baselines.csv",
+      "format": "csv",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "lineage": {
+      "path": "lineage.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "logs": {
+      "path": "logs.log",
+      "format": "log",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "deployments_config": {
+      "path": "deployments_config.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "API timed out"
+    },
+    "access_audit": {
+      "path": "access_audit.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Unavailable in region"
+    }
+  }
+}

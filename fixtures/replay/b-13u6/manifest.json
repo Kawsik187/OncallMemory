@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0",
+  "bundle_id": "b-13u6",
+  "description": "Synthetic ambiguous signal with missing telemetry",
+  "fixture_seed": "20261229",
+  "time_range": {
+    "start": "2026-12-29T01:00:00+00:00",
+    "end": "2026-12-29T03:30:00+00:00"
+  },
+  "sources": {
+    "metrics_and_baselines": {
+      "path": "metrics_and_baselines.csv",
+      "format": "csv",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "logs": {
+      "path": "logs.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Collector offline"
+    },
+    "job_status": {
+      "path": "job_status.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Unavailable"
+    },
+    "access_audit": {
+      "path": "access_audit.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Unavailable"
+    },
+    "deployments_config": {
+      "path": "deployments_config.json",
+      "format": "json",
+      "available": false,
+      "unavailable_reason": "Unavailable"
+    }
+  }
+}

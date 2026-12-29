@@ -1,13 +1,43 @@
+import re
 from datetime import datetime, timezone
 from typing import Literal, Optional, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+def _sanitize_memory_field(value: str, preserve_spacing: bool = True) -> str:
+    """Prevents pipe/newline injection into canonical Hindsight memory strings."""
+    cleaned = re.sub(r"[\r\n]+", " ", value)
+    cleaned = cleaned.replace("|", "/")
+    if preserve_spacing:
+        cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    return cleaned.strip()
+
 
 class IncidentInput(BaseModel):
-    title: str = Field(..., description="Alert or incident title, e.g. 'Database Connection Pool Exhausted'")
-    service: str = Field(..., description="Affected service name, e.g. 'order-service'")
-    description: str = Field("", description="Summary description of what is occurring")
-    symptoms: str = Field("", description="Observed user-facing symptoms and metric deviations")
-    error_logs: str = Field("", description="Raw logs or stack traces from the incident")
+    title: str = Field(..., min_length=1, max_length=300, description="Alert or incident title, e.g. 'Database Connection Pool Exhausted'")
+    service: str = Field(..., min_length=1, max_length=120, description="Affected service name, e.g. 'order-service'")
+    description: str = Field("", max_length=4000, description="Summary description of what is occurring")
+    symptoms: str = Field("", max_length=4000, description="Observed user-facing symptoms and metric deviations")
+    error_logs: str = Field("", max_length=20000, description="Raw logs or stack traces from the incident")
+
+    @field_validator("title", "service", mode="before")
+    @classmethod
+    def strip_required(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                raise ValueError("Field must not be empty or whitespace-only")
+            return stripped
+        return value
+
+    @field_validator("description", "symptoms", "error_logs", mode="before")
+    @classmethod
+    def strip_optional(cls, value: Any) -> Any:
+        if value is None:
+            return ""
+        if isinstance(value, str):
+            return value.strip()
+        return value
 
     def to_query_text(self) -> str:
         parts = [f"SERVICE: {self.service}", f"INCIDENT: {self.title}"]
@@ -21,17 +51,42 @@ class IncidentInput(BaseModel):
 
 
 class IncidentResolution(BaseModel):
-    title: str = Field(..., description="Incident alert/title")
-    service: str = Field(..., description="Service name")
-    root_cause: str = Field(..., description="Identified root cause")
-    fix: str = Field(..., description="Fix applied or attempted")
+    title: str = Field(..., min_length=1, max_length=300, description="Incident alert/title")
+    service: str = Field(..., min_length=1, max_length=120, description="Service name")
+    root_cause: str = Field(..., min_length=1, max_length=2000, description="Identified root cause")
+    fix: str = Field(..., min_length=1, max_length=4000, description="Fix applied or attempted")
     outcome: Literal["WORKED", "FAILED"] = Field(..., description="Whether this fix WORKED or FAILED")
-    date: Optional[str] = Field(None, description="Date of resolution, e.g. '12 Aug 2026' or current date")
+    date: Optional[str] = Field(None, max_length=64, description="Date of resolution, e.g. '12 Aug 2026' or current date")
+
+    @field_validator("title", "service", "root_cause", "fix", mode="before")
+    @classmethod
+    def strip_required(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                raise ValueError("Field must not be empty or whitespace-only")
+            return stripped
+        return value
+
+    @field_validator("date", mode="before")
+    @classmethod
+    def normalize_date(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        if isinstance(value, str):
+            stripped = value.strip()
+            return stripped or None
+        return value
 
     def to_hindsight_content(self) -> str:
-        date_str = self.date or datetime.now(timezone.utc).strftime("%d %b %Y")
+        raw_date = self.date or datetime.now(timezone.utc).strftime("%d %b %Y")
+        date_str = _sanitize_memory_field(raw_date).replace("[", "").replace("]", "")
+        title_str = _sanitize_memory_field(self.title)
+        service_str = _sanitize_memory_field(self.service)
+        cause_str = _sanitize_memory_field(self.root_cause)
+        fix_str = _sanitize_memory_field(self.fix)
         # Format: "[DATE] INCIDENT: <alert/title> | SERVICE: <service> | ROOT CAUSE: <cause> | FIX (WORKED or FAILED): <fix description>"
-        return f"[{date_str}] INCIDENT: {self.title} | SERVICE: {self.service} | ROOT CAUSE: {self.root_cause} | FIX ({self.outcome}): {self.fix}"
+        return f"[{date_str}] INCIDENT: {title_str} | SERVICE: {service_str} | ROOT CAUSE: {cause_str} | FIX ({self.outcome}): {fix_str}"
 
 
 class RecalledMemoryItem(BaseModel):
@@ -46,7 +101,6 @@ class RecalledMemoryItem(BaseModel):
     is_same_service: bool = False
     outcome: Optional[Literal["WORKED", "FAILED"]] = None
     relevance_grade: Optional[Literal["direct_match", "analogy", "low"]] = None
-
 
 
 class StructuredRecommendation(BaseModel):
@@ -65,6 +119,8 @@ class IncidentResponsePayload(BaseModel):
     hindsight_available: bool
     hindsight_message: Optional[str] = None
     model_used: str
+    is_fallback: bool = False
+    fallback_reason: Optional[str] = None
 
 
 class ComparisonResponse(BaseModel):
@@ -73,7 +129,10 @@ class ComparisonResponse(BaseModel):
     without_memory: StructuredRecommendation
     recalled_memories: list[RecalledMemoryItem]
     hindsight_available: bool
+    hindsight_message: Optional[str] = None
     contrast_summary: str
+    model_used: str = ""
+    is_fallback: bool = False
 
 
 class ReflectMemoryItem(BaseModel):
@@ -98,3 +157,5 @@ class ReflectResponsePayload(BaseModel):
     hindsight_available: bool
     hindsight_message: Optional[str] = None
     model_used: str
+    is_fallback: bool = False
+    fallback_reason: Optional[str] = None

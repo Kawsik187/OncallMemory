@@ -1,0 +1,5 @@
+# Static analysis configuration for Pyrefly (Antigravity IDE).
+# Runtime scripts such as eval/run_eval.py and backend tests import `app.*` from backend/.
+search-path = ["backend"]
+project-includes = ["backend/app", "eval", "scripts"]
+project-excludes = ["**/node_modules", "**/__pycache__", "**/dist", "**/data", "**/qa-reports"]

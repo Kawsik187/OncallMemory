@@ -1,7 +1,7 @@
+import hashlib
 import logging
 from typing import List, Dict, Any
 from app.hindsight_service import hindsight_service
-from app.config import BANK_ID
 
 logger = logging.getLogger(__name__)
 
@@ -135,24 +135,32 @@ SEED_INCIDENTS: List[Dict[str, str]] = [
     }
 ]
 
+def _seed_document_id(inc: Dict[str, str]) -> str:
+    """Deterministic document_id so repeated seeding is idempotent in Hindsight."""
+    digest = hashlib.sha256(inc["content"].encode("utf-8")).hexdigest()[:16]
+    return f"seed-{inc['service']}-{inc['outcome'].lower()}-{digest}"
+
+
 def seed_hindsight_bank() -> Dict[str, Any]:
-    """Retains all ~12 realistic seed incidents into Hindsight bank 'oncall-memory'."""
-    logger.info(f"Starting seeding into Hindsight bank '{BANK_ID}'...")
+    """Retains all ~12 realistic seed incidents into the configured Hindsight bank idempotently."""
+    target_bank = hindsight_service.bank_id
+    logger.info(f"Starting seeding into Hindsight bank '{target_bank}'...")
     retained_count = 0
     failed_count = 0
-    details = []
+    details: list[dict[str, Any]] = []
 
     for inc in SEED_INCIDENTS:
-        success, msg = hindsight_service.retain(inc["content"])
+        doc_id = _seed_document_id(inc)
+        success, msg = hindsight_service.retain(inc["content"], document_id=doc_id)
         if success:
             retained_count += 1
-            details.append({"title": inc["title"], "status": "RETAINED", "outcome": inc["outcome"]})
+            details.append({"title": inc["title"], "document_id": doc_id, "status": "RETAINED", "outcome": inc["outcome"]})
         else:
             failed_count += 1
-            details.append({"title": inc["title"], "status": "FAILED", "error": msg})
+            details.append({"title": inc["title"], "document_id": doc_id, "status": "FAILED", "error": msg})
 
     return {
-        "bank_id": BANK_ID,
+        "bank_id": target_bank,
         "total": len(SEED_INCIDENTS),
         "retained": retained_count,
         "failed": failed_count,

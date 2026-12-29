@@ -1,0 +1,1 @@
+2026-12-28T22:50:00-04:00 ERROR service=proc_zeta_42 SchemaMismatchError: missing required column 'zone_tag_alpha' reading tbl_omega_77

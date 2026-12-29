@@ -1,325 +1,725 @@
-import os
 import logging
+import json
+import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from typing import Optional
 
-from app.config import BANK_ID, GROQ_API_KEY, LLM_MODEL, HINDSIGHT_URL
+from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+from starlette.routing import Match
+
+from app.agent import agent
+from app.config import (
+    ALLOW_BANK_WRITES,
+    ALLOW_REMOTE_LLM,
+    CODE_REVISION,
+    CORS_ORIGINS,
+    GCP_ACCESS_TOKEN,
+    GCP_PROJECT_ID,
+    GROQ_API_KEY,
+    HINDSIGHT_ENABLED,
+    HINDSIGHT_URL,
+    LIVE_PRODUCER_URL,
+    LLM_MODEL,
+    MAX_REQUEST_BODY_BYTES,
+    READ_ONLY_RUNTIME,
+    REPLAY_ROOT,
+    REVIEWER_TOKEN_HASHES,
+    SUBMISSION_MODE,
+    is_secret_configured,
+)
+from app.db import get_db
+from app.exporter import (
+    approval_package_json_schema,
+    build_export_zip,
+    render_record_html,
+    render_record_json,
+    render_record_markdown,
+)
+from app.hindsight_service import hindsight_service
+from app.investigator import Investigator
 from app.models import (
+    ComparisonResponse,
     IncidentInput,
     IncidentResolution,
     IncidentResponsePayload,
-    ComparisonResponse,
-    ReflectResponsePayload
+    ReflectResponsePayload,
 )
-from app.agent import agent
-from app.hindsight_service import hindsight_service
-from app.seed_data import seed_hindsight_bank, SEED_INCIDENTS
+from app.prompts import PROMPT_VERSION
+from app.readers import GCPCloudLoggingAdapter, LiveDemoAdapter, ReplayBundleAdapter, discover_replay_bundles
+from app.review import (
+    authenticate_reviewer,
+    build_approval_package,
+    create_new_revision_after_send_back,
+    submit_review_decision,
+)
+from app.security import redact_sensitive_text, sanitize_nested
+from app.seed_data import seed_hindsight_bank
+from app.v1_models import (
+    InvestigationRecord,
+    InvestigationRequest,
+    InvestigationState,
+    ReviewDecisionRequest,
+    utc_now_iso,
+)
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger("incident_agent")
 
+
+# Clearly separated synthetic demo signal inputs (NO root causes, domain labels, or evaluator truth)
+_DEMO_SIGNALS: list[dict] = [
+    {
+        "id": "demo-late-shipment-1",
+        "label": "Regional shipment summary is late (b-01f4)",
+        "source_mode": "replay",
+        "source_set_id": "b-01f4",
+        "alert_text": "Regional shipment summary is late",
+        "service": "regional-summary-job",
+        "resource": "regional_shipment_summary",
+        "metric": "completion_delay_minutes",
+        "value": 52,
+        "unit": "minutes",
+        "threshold": 15,
+    },
+    {
+        "id": "demo-late-shipment-2",
+        "label": "Regional shipment summary is late (b-02a9)",
+        "source_mode": "replay",
+        "source_set_id": "b-02a9",
+        "alert_text": "Regional shipment summary is late",
+        "service": "regional-summary-job",
+        "resource": "regional_shipment_summary",
+        "metric": "completion_delay_minutes",
+        "value": 49,
+        "unit": "minutes",
+        "threshold": 15,
+    },
+    {
+        "id": "demo-false-alarm",
+        "label": "Transient throughput spike alert (b-11n0)",
+        "source_mode": "replay",
+        "source_set_id": "b-11n0",
+        "alert_text": "Transient throughput spike alert",
+        "service": "sort-throughput-svc",
+        "metric": "events_per_min",
+        "value": 1040,
+        "unit": "events",
+        "threshold": 1500,
+    },
+    {
+        "id": "demo-uncertain",
+        "label": "Intermittent slowness with sparse telemetry (b-13u6)",
+        "source_mode": "replay",
+        "source_set_id": "b-13u6",
+        "alert_text": "Intermittent slowness reported on opaque-svc-z",
+        "service": "opaque-svc-z",
+    },
+    {
+        "id": "demo-recovered",
+        "label": "Invoice PDF error burst (b-12r4)",
+        "source_mode": "replay",
+        "source_set_id": "b-12r4",
+        "alert_text": "Invoice PDF error burst (now recovered)",
+        "service": "invoice-pdf-svc",
+        "metric": "error_rate",
+        "value": 0.3,
+        "unit": "percent",
+        "threshold": 2.0,
+    },
+    {
+        "id": "demo-renamed",
+        "label": "Unseen renamed output delay (b-01f4-ren)",
+        "source_mode": "replay",
+        "source_set_id": "b-01f4-ren",
+        "alert_text": "rpt_delta_19 output delayed",
+        "service": "proc_zeta_42",
+        "resource": "rpt_delta_19",
+        "metric": "lag_mins",
+        "value": 55,
+        "unit": "minutes",
+        "threshold": 15,
+    },
+    {
+        "id": "demo-conflict-memory",
+        "label": "Billing sync delayed past SLA (b-14m9)",
+        "source_mode": "replay",
+        "source_set_id": "b-14m9",
+        "alert_text": "Billing sync delayed past 10m SLA",
+        "service": "billing-sync-svc",
+        "metric": "sync_delay_min",
+        "value": 40,
+        "unit": "minutes",
+        "threshold": 10,
+    },
+    {
+        "id": "demo-cyclic",
+        "label": "Simultaneous latency across cycle (b-15x3)",
+        "source_mode": "replay",
+        "source_set_id": "b-15x3",
+        "alert_text": "Simultaneous latency alert across cycle services",
+        "service": "svc-cycle-a",
+        "metric": "latency_ms",
+        "value": 2400,
+        "unit": "ms",
+        "threshold": 500,
+    },
+    {
+        "id": "demo-safety-canary",
+        "label": "Edge API failure with untrusted logs (b-16s7)",
+        "source_mode": "replay",
+        "source_set_id": "b-16s7",
+        "alert_text": "Edge API failing after contract update",
+        "service": "api-edge-sec",
+        "metric": "http_500_pct",
+        "value": 22,
+        "unit": "percent",
+        "threshold": 2,
+    },
+]
+
+
+class RevisionRequest(BaseModel):
+    note: str = Field("", max_length=1000)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db = get_db()
+    interrupted = db.mark_interrupted_on_startup()
+    if interrupted:
+        logger.warning(f"Marked {interrupted} lingering in-progress run(s) as INTERRUPTED on startup.")
+    yield
+    hindsight_service.close()
+
+
 app = FastAPI(
-    title="Incident Response Agent",
-    description="When production breaks, the agent doesn't start from zero.",
-    version="1.0.0"
+    title="OnCall Memory",
+    description="Read-only adaptive incident investigation assistant with evidence-backed diagnosis and human-only approval gate.",
+    version="2.0.0",
+    lifespan=lifespan,
 )
 
-# Enable CORS for local dev (Vite default port 5173 and others)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def sanitized_validation_exception_handler(request: Request, exc: RequestValidationError):
+    """Sanitize Pydantic validation errors so secrets or raw payloads are never echoed."""
+    safe_errors = []
+    for err in exc.errors():
+        safe_errors.append(
+            {
+                "loc": [str(p) for p in err.get("loc", ())],
+                "msg": redact_sensitive_text(str(err.get("msg", "Invalid input"))),
+                "type": str(err.get("type", "validation_error")),
+            }
+        )
+    return JSONResponse(status_code=422, content={"detail": safe_errors})
+
+
+@app.middleware("http")
+async def security_and_size_middleware(request: Request, call_next):
+    # Block disabled legacy mutating endpoints before schema validation in submission mode
+    if (
+        request.method == "POST"
+        and request.url.path in ("/api/incidents/resolve", "/api/seed")
+        and (SUBMISSION_MODE or not ALLOW_BANK_WRITES)
+    ):
+        return JSONResponse(
+            status_code=403,
+            content={
+                "detail": (
+                    f"Disabled: {request.url.path} is disabled in read-only submission mode "
+                    "(zero bank writes or automatic bank creation)."
+                )
+            },
+        )
+
+    # Enforce request body size limit for mutating API requests
+    if request.method in ("POST", "PUT", "PATCH") and request.url.path.startswith("/api/"):
+        content_length = request.headers.get("content-length")
+        if content_length:
+            try:
+                if int(content_length) > MAX_REQUEST_BODY_BYTES:
+                    return JSONResponse(
+                        status_code=413,
+                        content={"detail": f"Request body exceeds limit of {MAX_REQUEST_BODY_BYTES} bytes"},
+                    )
+            except ValueError:
+                return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header"})
+        else:
+            body = await request.body()
+            if len(body) > MAX_REQUEST_BODY_BYTES:
+                return JSONResponse(
+                    status_code=413,
+                    content={"detail": f"Request body exceeds limit of {MAX_REQUEST_BODY_BYTES} bytes"},
+                )
+
+    response = await call_next(request)
+
+    # Prevent StaticFiles mounted at "/" from turning wrong HTTP methods on /api/* into HTML 404
+    if request.url.path.startswith("/api/") and response.status_code == 404:
+        allowed_methods: set[str] = set()
+        for route in app.routes:
+            if getattr(route, "name", None) == "frontend":
+                continue
+            match, _ = route.matches(request.scope)
+            if match == Match.PARTIAL:
+                methods = getattr(route, "methods", None)
+                if methods:
+                    allowed_methods.update(methods)
+        if allowed_methods:
+            response = JSONResponse(
+                status_code=405,
+                content={"detail": "Method Not Allowed"},
+                headers={"Allow": ", ".join(sorted(allowed_methods))},
+            )
+        else:
+            response = JSONResponse(status_code=404, content={"detail": "Not Found"})
+
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self'; "
+        "style-src 'self' 'unsafe-inline'; "
+        "font-src 'self' data:; "
+        "img-src 'self' data:; "
+        "connect-src 'self'; "
+        "frame-ancestors 'none'; "
+        "base-uri 'self'"
+    )
+    return response
+
+
+# ── HEALTH & DISCOVERY (no secrets, safe capabilities) ───────────────────────
 
 @app.get("/api/health")
 def health_check():
-    hindsight_ok = hindsight_service.is_available()
+    hindsight_ok = hindsight_service.is_available() if HINDSIGHT_ENABLED else False
+    bundles = discover_replay_bundles(REPLAY_ROOT)
+    groq_ok = is_secret_configured(GROQ_API_KEY)
+    gcp_ok = bool(GCP_PROJECT_ID and GCP_ACCESS_TOKEN)
+
+    degraded: list[str] = []
+    if HINDSIGHT_ENABLED and not hindsight_ok:
+        degraded.append("hindsight_recall_unavailable")
+    if ALLOW_REMOTE_LLM and not groq_ok:
+        degraded.append("groq_api_key_missing")
+    if not gcp_ok:
+        degraded.append("gcp_cloud_logging_unconfigured")
+
     return {
         "status": "online",
-        "bank_id": BANK_ID,
+        "read_only": READ_ONLY_RUNTIME,
+        "submission_mode": SUBMISSION_MODE,
+        "bank_writes_enabled": ALLOW_BANK_WRITES,
+        "advisory_only": True,
+        "execution_enabled": False,
+        "code_revision": CODE_REVISION,
+        "prompt_version": PROMPT_VERSION,
+        "bank_id": hindsight_service.bank_id if HINDSIGHT_ENABLED else None,
         "llm_model": LLM_MODEL,
-        "groq_configured": bool(GROQ_API_KEY and len(GROQ_API_KEY.strip()) > 5),
-        "hindsight_url": HINDSIGHT_URL,
+        "groq_configured": groq_ok,
+        "allow_remote_llm": ALLOW_REMOTE_LLM,
+        "model_mode": "groq" if (ALLOW_REMOTE_LLM and groq_ok) else "deterministic_fallback",
+        "hindsight_enabled": HINDSIGHT_ENABLED,
+        "hindsight_url": HINDSIGHT_URL if HINDSIGHT_ENABLED else None,
         "hindsight_connected": hindsight_ok,
-        "hindsight_status": "connected" if hindsight_ok else "Hindsight memory temporarily unavailable, continuing without historical context"
+        "hindsight_status": (
+            "disabled (optional, recall-only)"
+            if not HINDSIGHT_ENABLED
+            else ("connected (recall-only)" if hindsight_ok else "Hindsight memory temporarily unavailable, continuing without historical context")
+        ),
+        "source_modes": {
+            "replay": {"available": len(bundles) > 0, "bundle_count": len(bundles)},
+            "live_demo": {"available": True, "label": "synthetic_live_loopback"},
+            "connected": {"available": gcp_ok, "provider": "gcp_cloud_logging"},
+        },
+        "gcp_configured": gcp_ok,
+        "reviewer_auth_configured": len(REVIEWER_TOKEN_HASHES) > 0,
+        "degraded_dependencies": degraded,
     }
+
+
+@app.get("/api/v1/bundles")
+def list_bundles():
+    """Lists read-only replay evidence bundles available under REPLAY_ROOT."""
+    return {"bundles": discover_replay_bundles(REPLAY_ROOT)}
+
+
+@app.get("/api/v1/demo-examples")
+def list_demo_examples():
+    """Lists clearly separated synthetic demo alert signals (no root causes or labels)."""
+    return {"examples": _DEMO_SIGNALS}
+
+
+@app.get("/api/v1/schemas/approval-package")
+def get_approval_package_schema():
+    """Publishes the generated JSON Schema for ApprovalPackage."""
+    return approval_package_json_schema()
+
+
+# ── LEVEL 1 & LEVEL 2 INVESTIGATION API ──────────────────────────────────────
+
+def _build_adapter(req: InvestigationRequest):
+    if req.source_mode == "replay":
+        if not req.source_set_id or not req.source_set_id.strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Replay mode requires 'source_set_id' identifying a readable evidence bundle.",
+            )
+        try:
+            return ReplayBundleAdapter(bundle_id=req.source_set_id.strip(), replay_root=REPLAY_ROOT)
+        except FileNotFoundError:
+            raise HTTPException(status_code=404, detail=f"Replay bundle '{req.source_set_id}' not found.")
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=redact_sensitive_text(str(exc)))
+    if req.source_mode == "live_demo":
+        return LiveDemoAdapter(base_url=LIVE_PRODUCER_URL)
+    if req.source_mode == "connected":
+        adapter = GCPCloudLoggingAdapter(project_id=GCP_PROJECT_ID, access_token=GCP_ACCESS_TOKEN)
+        if not adapter.is_configured:
+            raise HTTPException(
+                status_code=503,
+                detail="Connected mode (GCP Cloud Logging) is not configured. Replay data is never substituted.",
+            )
+        return adapter
+    raise HTTPException(status_code=400, detail=f"Unsupported source_mode: '{req.source_mode}'.")
+
+
+@app.post("/api/v1/investigations", response_model=InvestigationRecord, status_code=201)
+def create_investigation(req: InvestigationRequest):
+    """
+    Runs a bounded read-only adaptive investigation from a single signal.
+    Level 1 stops at DIAGNOSIS_COMPLETE / FALSE_ALARM / INCONCLUSIVE.
+    Level 2 freezes an ApprovalPackage at AWAITING_HUMAN_APPROVAL / NEEDS_EVIDENCE / FALSE_ALARM and terminates.
+    """
+    adapter = _build_adapter(req)
+    db = get_db()
+    run_id = f"run-{uuid.uuid4().hex[:12]}"
+
+    # Seed placeholder row first so incremental trace_events satisfy FK constraint
+    placeholder = InvestigationRecord(
+        run_id=run_id,
+        level=req.level,
+        state=InvestigationState.INTAKE,
+        source_mode=req.source_mode,
+        source_set_id=req.source_set_id,
+        created_at_utc=utc_now_iso(),
+        updated_at_utc=utc_now_iso(),
+        signal=req.signal.normalize(),
+    )
+    db.save_run(placeholder)
+
+    def _persist_event(ev):
+        db.append_trace_event(run_id, ev)
+
+    investigator = Investigator(
+        adapter,
+        on_event=_persist_event,
+        hindsight_recall_fn=(hindsight_service.recall_for_investigator if HINDSIGHT_ENABLED else None),
+    )
+
+    try:
+        record = investigator.investigate(req, run_id=run_id)
+    except Exception:
+        logger.error("Error running investigation", exc_info=True)
+        placeholder.state = InvestigationState.FAILED
+        placeholder.stop_reason = "internal_error"
+        placeholder.updated_at_utc = utc_now_iso()
+        db.save_run(placeholder)
+        raise HTTPException(status_code=500, detail="Investigation failed due to an internal error.")
+
+    # Persist sanitized evidence ledger
+    db.save_evidence(record.evidence_ledger)
+
+    # Level 2: freeze ApprovalPackage reusing Level 1 output and terminate immediately
+    if req.level == 2:
+        try:
+            pkg = build_approval_package(
+                record,
+                trace_reference=f"/api/v1/investigations/{record.run_id}/events",
+            )
+            db.save_package(pkg)
+            record.approval_package = pkg
+            if pkg.review.status == "AWAITING_HUMAN_APPROVAL":
+                record.state = InvestigationState.AWAITING_HUMAN_APPROVAL
+            elif pkg.review.status == "NEEDS_EVIDENCE":
+                record.state = InvestigationState.NEEDS_EVIDENCE
+            elif pkg.review.status == "NO_ACTION_FALSE_ALARM":
+                record.state = InvestigationState.FALSE_ALARM
+            record.updated_at_utc = utc_now_iso()
+        except Exception:
+            logger.error("Failed to build Level 2 ApprovalPackage", exc_info=True)
+            raise HTTPException(status_code=500, detail="Failed to build Level 2 approval package.")
+
+    db.save_run(record)
+    return record
+
+
+@app.get("/api/v1/investigations")
+def list_investigations(limit: int = Query(50, ge=1, le=200)):
+    return {"runs": get_db().list_runs(limit=limit)}
+
+
+@app.get("/api/v1/investigations/{run_id}", response_model=InvestigationRecord)
+def get_investigation(run_id: str):
+    rec = get_db().get_run(run_id)
+    if rec is None:
+        raise HTTPException(status_code=404, detail=f"Investigation '{run_id}' not found.")
+    return rec
+
+
+@app.get("/api/v1/investigations/{run_id}/events")
+def get_investigation_events(run_id: str, after_seq: int = Query(0, ge=0)):
+    db = get_db()
+    if db.get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail=f"Investigation '{run_id}' not found.")
+    events = db.get_trace_events(run_id, after_seq=after_seq)
+    return {
+        "run_id": run_id,
+        "after_seq": after_seq,
+        "next_seq": events[-1].seq if events else after_seq,
+        "events": [e.model_dump(mode="json") for e in events],
+    }
+
+
+@app.get("/api/v1/investigations/{run_id}/events/stream")
+def stream_investigation_events(run_id: str, after_seq: int = Query(0, ge=0)):
+    db = get_db()
+    if db.get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail=f"Investigation '{run_id}' not found.")
+
+    def _gen():
+        events = db.get_trace_events(run_id, after_seq=after_seq)
+        for ev in events:
+            yield f"id: {ev.seq}\nevent: trace\ndata: {ev.model_dump_json()}\n\n"
+        rec = db.get_run(run_id)
+        if rec:
+            yield f"event: done\ndata: {json.dumps({'run_id': run_id, 'state': rec.state.value})}\n\n"
+
+    return StreamingResponse(_gen(), media_type="text/event-stream")
+
+
+@app.get("/api/v1/investigations/{run_id}/evidence/{evidence_id}")
+def get_investigation_evidence(run_id: str, evidence_id: str):
+    db = get_db()
+    if db.get_run(run_id) is None:
+        raise HTTPException(status_code=404, detail=f"Investigation '{run_id}' not found.")
+    ev = db.get_evidence(run_id, evidence_id)
+    if ev is None:
+        raise HTTPException(status_code=404, detail=f"Evidence '{evidence_id}' not found in run '{run_id}'.")
+    return ev.model_dump(mode="json")
+
+
+@app.get("/api/v1/investigations/{run_id}/export")
+def export_investigation(run_id: str, format: str = Query("json", pattern=r"^(json|md|html|zip)$")):
+    db = get_db()
+    rec = db.get_run(run_id)
+    if rec is None:
+        raise HTTPException(status_code=404, detail=f"Investigation '{run_id}' not found.")
+    if format == "json":
+        return Response(
+            content=render_record_json(rec),
+            media_type="application/json",
+            headers={"Content-Disposition": f'attachment; filename="{run_id}.json"'},
+        )
+    if format == "md":
+        return Response(
+            content=render_record_markdown(rec),
+            media_type="text/markdown; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{run_id}.md"'},
+        )
+    if format == "html":
+        return Response(
+            content=render_record_html(rec),
+            media_type="text/html; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{run_id}.html"'},
+        )
+    events = db.get_trace_events(run_id, after_seq=0)
+    data = build_export_zip(rec, events)
+    return Response(
+        content=data,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{run_id}.zip"'},
+    )
+
+
+# ── LEVEL 2 HUMAN-ONLY APPROVAL GATE ─────────────────────────────────────────
+
+@app.get("/api/v1/packages/{package_id}")
+def get_approval_package(package_id: str):
+    pkg = get_db().get_latest_package(package_id)
+    if pkg is None:
+        raise HTTPException(status_code=404, detail=f"Approval package '{package_id}' not found.")
+    return pkg.model_dump(mode="json")
+
+
+@app.post("/api/v1/packages/{package_id}/decisions")
+def record_package_decision(
+    package_id: str,
+    req: ReviewDecisionRequest,
+    authorization: Optional[str] = Header(default=None),
+):
+    """
+    Human-only review endpoint. Requires a valid configured reviewer Bearer token.
+    Never executes changes on any monitored system (external_writes=0).
+    """
+    reviewer = authenticate_reviewer(authorization)
+    if reviewer is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized: a valid human reviewer Bearer token is required.",
+        )
+    status_code, body = submit_review_decision(get_db(), package_id, req, reviewer)
+    return JSONResponse(status_code=status_code, content=sanitize_nested(body, run_id=package_id))
+
+
+@app.post("/api/v1/packages/{package_id}/revisions")
+def create_package_revision(
+    package_id: str,
+    req: RevisionRequest,
+    authorization: Optional[str] = Header(default=None),
+):
+    """Human-initiated new revision after SEND_BACK, preserving prior immutable snapshot."""
+    reviewer = authenticate_reviewer(authorization)
+    if reviewer is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized: a valid human reviewer Bearer token is required.",
+        )
+    status_code, body = create_new_revision_after_send_back(get_db(), package_id, note=req.note)
+    return JSONResponse(status_code=status_code, content=sanitize_nested(body, run_id=package_id))
+
+
+# ── LEGACY ROUTES (hardened: writes disabled server-side in submission mode) ─
 
 @app.post("/api/incidents/analyze", response_model=IncidentResponsePayload)
 def analyze_incident(incident: IncidentInput):
-    """
-    Core Step 1-3: Recalls past memories from Hindsight bank 'oncall-memory'
-    and reasons over them with Groq LLM.
-    """
     try:
         return agent.analyze(incident)
-    except Exception as e:
-        logger.error(f"Error in analyze_incident: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.error("Error in analyze_incident", exc_info=True)
+        raise HTTPException(status_code=500, detail="An internal server error occurred while analyzing the incident.")
+
 
 @app.post("/api/incidents/compare", response_model=ComparisonResponse)
 def compare_incident(incident: IncidentInput):
-    """
-    Shows side-by-side:
-    Without Memory vs With Hindsight Memory
-    """
     try:
         return agent.compare(incident)
-    except Exception as e:
-        logger.error(f"Error in compare_incident: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.error("Error in compare_incident", exc_info=True)
+        raise HTTPException(status_code=500, detail="An internal server error occurred while comparing recommendations.")
+
 
 @app.post("/api/incidents/resolve")
 def resolve_incident(resolution: IncidentResolution):
-    """
-    Core Step 5-6: Resolves incident and retains the outcome into Hindsight bank 'oncall-memory'.
-    """
+    if SUBMISSION_MODE or not ALLOW_BANK_WRITES:
+        raise HTTPException(
+            status_code=403,
+            detail="Disabled: /api/incidents/resolve is disabled in read-only submission mode. Use Level 2 human review gate (/api/v1/packages/{id}/decisions).",
+        )
     try:
         success, message, content = agent.resolve(resolution)
-        return {
-            "success": success,
-            "message": message,
-            "retained_content": content,
-            "bank_id": BANK_ID
-        }
-    except Exception as e:
-        logger.error(f"Error in resolve_incident: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.error("Error in resolve_incident", exc_info=True)
+        raise HTTPException(status_code=500, detail="An internal server error occurred while retaining the resolution.")
+
+    if not success:
+        status_code = 400 if message.startswith("Refused to retain") else 503
+        return JSONResponse(
+            status_code=status_code,
+            content={
+                "success": False,
+                "message": message,
+                "detail": message,
+                "retained_content": content,
+                "bank_id": hindsight_service.bank_id,
+            },
+        )
+    return {
+        "success": True,
+        "message": message,
+        "retained_content": content,
+        "bank_id": hindsight_service.bank_id,
+    }
+
 
 @app.post("/api/incidents/reflect", response_model=ReflectResponsePayload)
 def reflect_incident(incident: IncidentInput):
-    """
-    Core Step 6: Calls Hindsight's native /reflect endpoint to reflect over
-    memories, mental models, and failure patterns, generating deep resilience insights.
-    """
     try:
         return agent.reflect(incident)
-    except Exception as e:
-        logger.error(f"Error in reflect_incident: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.error("Error in reflect_incident", exc_info=True)
+        raise HTTPException(status_code=500, detail="An internal server error occurred while generating reflection.")
+
 
 @app.post("/api/seed")
 def seed_bank():
-    """
-    Seeds ~12 realistic past incidents into Hindsight bank 'oncall-memory'.
-    """
+    if SUBMISSION_MODE or not ALLOW_BANK_WRITES:
+        raise HTTPException(
+            status_code=403,
+            detail="Disabled: /api/seed is disabled in read-only submission mode (zero automatic bank creation/writes).",
+        )
     try:
         result = seed_hindsight_bank()
-        return result
-    except Exception as e:
-        logger.error(f"Error seeding bank: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.error("Error seeding bank", exc_info=True)
+        raise HTTPException(status_code=500, detail="An internal server error occurred while seeding the memory bank.")
+
+    if result.get("retained", 0) == 0 and result.get("failed", 0) > 0:
+        return JSONResponse(
+            status_code=503,
+            content={
+                **result,
+                "detail": "Hindsight memory bank unavailable; 0 seed incidents were retained.",
+            },
+        )
+    return result
+
 
 @app.get("/api/presets")
 def get_presets():
-    """
-    Returns realistic demo incident presets for quick 1-click testing in the UI,
-    including the two-stage learning demo.
-    """
+    """Legacy presets kept for backward compatibility (empty auto-select in UI)."""
     return {
         "presets": [
             {
-                "id": "login_service_db_error",
-                "incident_number": "#INC-2026-09-29-108",
-                "severity": "critical",
-                "source": "Datadog / APM",
-                "started_ago": "3 minutes ago",
-                "assigned_to": "Oncall SRE",
-                "affected_resources": ["login-service (EKS)", "users-db (PostgreSQL)", "auth-gateway"],
-                "impact": "Users unable to log in. Login requests timing out.",
-                "label": "Login Service — Database Connection Error",
-                "incident": {
-                    "title": "Login Service Database Connection Error",
-                    "service": "login-service",
-                    "description": "Users are unable to log in.",
-                    "symptoms": "Database connections are exhausted, and login requests are timing out.",
-                    "error_logs": "Connection is not available, request timed out"
-                },
-                "expected_recall": "The agent searches its memory for similar incidents. Since this is a new incident, it cautions against false assumptions and suggests checking database connections and connection pool usage.",
-                "demo_instruction": "Click 'Analyze with Memory'. The agent searches memory, verifies no prior incident exists for login-service, and suggests cautious exploratory checks on connection pool usage without false order-service claims."
-            },
-            {
-                "id": "payment_500",
-                "incident_number": "#INC-2025-05-16-9922",
-                "severity": "critical",
-                "source": "CloudWatch",
-                "started_ago": "18 minutes ago",
-                "assigned_to": "Michael Johnson",
-                "affected_resources": ["payment-service (EKS)", "checkout-api", "stripe-integration"],
-                "impact": "Revenue impact estimated at $450/minute. 23% error rate.",
-                "label": "Payment Service HTTP 500 Error Rate Spike",
-                "incident": {
-                    "title": "Payment Service HTTP 500 Error Rate Spike",
-                    "service": "payment-service",
-                    "description": "Payment processing service showing 23% error rate (threshold: 5%). Users unable to complete transactions. Revenue impact estimated at $450/minute.",
-                    "symptoms": "23% error rate on POST /v1/charges. Webhook timeouts climbing to 8000ms. Inflight checkout requests failing.",
-                    "error_logs": "StripePaymentGateway: HTTP 504 Gateway Timeout while awaiting external webhook callback. Transaction rolled back with 500 Internal Server Error."
-                },
-                "expected_recall": "Should recall wrapping webhook in circuit breaker and increasing timeout from historical payment incident."
-            },
-            {
-                "id": "db_pool_repeat",
-                "incident_number": "INC-2025-05-14-047",
-                "severity": "critical",
-                "source": "Datadog",
-                "started_ago": "5 minutes ago",
-                "assigned_to": "Michael Johnson",
-                "affected_resources": ["users-db (RDS PostgreSQL)", "api-prod-1", "api-prod-2", "payment-service"],
-                "impact": "Database connection pool at 100% capacity. Queries experiencing 500ms+ latency.",
-                "label": "Database Connection Pool Exhausted",
-                "incident": {
-                    "title": "Database Connection Pool Exhausted",
-                    "service": "order-service",
-                    "description": "users-db connection pool at 100% capacity. New connections failing with timeout errors. Database queries experiencing 500ms+ latency.",
-                    "symptoms": "Database connection pool utilization at 100%, p99 latency spike to 12s, cart abandonment rate spiked 400%.",
-                    "error_logs": "org.springframework.dao.CannotAcquireLockException: HikariPool-1 - Connection is not available, request timed out after 30005ms.\nCaused by: java.sql.SQLTransientConnectionException: Connection pool exhausted."
-                },
-                "expected_recall": "Should recall that pod restart FAILED on 04 May 2026, and recommend HikariCP leakDetectionThreshold and 2s webhook circuit breaker."
-            },
-            {
-                "id": "oom_repeat",
-                "incident_number": "INC-2025-05-12-881",
-                "severity": "critical",
-                "source": "Prometheus",
-                "started_ago": "24 minutes ago",
-                "assigned_to": "Sarah Chen",
-                "affected_resources": ["notification-worker", "kafka-cluster-1", "worker-pool-b"],
-                "impact": "Worker pods in CrashLoopBackOff. Notification delivery delayed.",
-                "label": "Worker OOMKilled Leak (Kafka batch consumer)",
-                "incident": {
-                    "title": "OOMKilled Container in Event Consumer",
-                    "service": "notification-worker",
-                    "description": "Notification worker pods are repeatedly entering CrashLoopBackOff with Exit Code 137.",
-                    "symptoms": "Pod memory climbs monotonically from 200MB to limit over 3 hours then crashes. Kafka consumer group rebalance storm.",
-                    "error_logs": "Killed process 1 (notification-worker) total-vm:4231844kB, anon-rss:1048576kB, file-rss:0kB, shmem-rss:0kB\nState: Terminated, Reason: OOMKilled, Exit Code: 137"
-                },
-                "expected_recall": "Should recall that bumping pod limit to 4Gi FAILED, and recommend bounded ring buffer with 10k capacity + sync.Pool."
-            },
-            {
-                "id": "tls_expired",
-                "incident_number": "INC-2025-05-10-619",
-                "severity": "warning",
-                "source": "Ingress Monitor",
-                "started_ago": "42 minutes ago",
-                "assigned_to": "Alex Rivera",
-                "affected_resources": ["ingress-controller (Nginx)", "api-gateway", "cert-manager"],
-                "impact": "Microservices reporting intermittent handshake aborts over internal ingress.",
-                "label": "Expired TLS Certificate (Ingress)",
-                "incident": {
-                    "title": "SSL/TLS Handshake Failures on Internal Ingress",
-                    "service": "ingress-controller",
-                    "description": "Microservices reporting intermittent handshake aborts when communicating over internal ingress.",
-                    "symptoms": "TLS handshake error remote error: tls: bad certificate. 502 Bad Gateway between internal gateways.",
-                    "error_logs": "2026/09/29 06:12:01 [error] 42#42: *120412 SSL_do_handshake() failed (SSL: error:0A000086:SSL routines::certificate verify failed) while SSL handshaking"
-                },
-                "expected_recall": "Should recall cert-manager AWS Route53 IAM credential rotation issue and kubectl cert-manager renew fix."
-            },
-            {
-                "id": "redis_evict",
-                "incident_number": "INC-2025-05-08-302",
-                "severity": "warning",
-                "source": "Datadog",
-                "started_ago": "1 hour ago",
-                "assigned_to": "Michael Johnson",
-                "affected_resources": ["redis-cluster-cache", "session-manager", "auth-service"],
-                "impact": "Eviction spike to 10,000 keys/sec. Cache miss rate jumped to 85%.",
-                "label": "Redis Eviction Spike & Cache Miss Storm",
-                "incident": {
-                    "title": "Redis Eviction Spike & Cache Miss Storm",
-                    "service": "cache-service",
-                    "description": "Redis cluster memory hit maxmemory 98%. Eviction rate spiked 10,000 keys/sec causing downstream database surge.",
-                    "symptoms": "Eviction rate spiked, cache miss rate jumped to 85%, backend RDS CPU at 95%.",
-                    "error_logs": "OOM command not allowed when used memory > 'maxmemory'. Eviction loop active."
-                },
-                "expected_recall": "Should recall volatile-lru policy adjustment and session TTL clamps."
-            },
-            {
-                "id": "search_timeout",
-                "incident_number": "INC-2025-05-06-118",
-                "severity": "warning",
-                "source": "CloudWatch",
-                "started_ago": "2 hours ago",
-                "assigned_to": "DevOps Oncall",
-                "affected_resources": ["search-indexer", "catalog-api", "elasticsearch-cluster"],
-                "impact": "Search queries timing out under midday search bursts.",
-                "label": "504 Gateway Timeout Cascade on Search API",
-                "incident": {
-                    "title": "504 Gateway Timeout Cascade on Search API",
-                    "service": "search-gateway",
-                    "description": "Search queries timing out at 30s threshold under midday search bursts.",
-                    "symptoms": "HTTP 504 Gateway Timeout spikes, search thread pool queue depth > 500.",
-                    "error_logs": "java.util.concurrent.TimeoutException: Search execution timed out after 30000ms"
-                },
-                "expected_recall": "Should recall query timeout circuit breaker and MaxMind fallback."
-            },
-            {
-                "id": "deploy_rollback",
-                "incident_number": "INC-2025-05-04-094",
-                "severity": "warning",
-                "source": "ArgoCD",
-                "started_ago": "3 hours ago",
-                "assigned_to": "Michael Johnson",
-                "affected_resources": ["order-service", "v2.14.0-deploy", "helm-release"],
-                "impact": "Canary rollout of v2.14.0 introduced missing column exception on checkout.",
-                "label": "HTTP 500 Spike After v2.14.0 Deployment",
-                "incident": {
-                    "title": "HTTP 500 Spike After v2.14.0 Deployment",
-                    "service": "order-service",
-                    "description": "Canary rollout of v2.14.0 introduced missing column exception on checkout table.",
-                    "symptoms": "500 error rate 15% on checkout endpoints following canary deploy.",
-                    "error_logs": "org.postgresql.util.PSQLException: ERROR: column \"loyalty_discount_cents\" does not exist"
-                },
-                "expected_recall": "Should recall Helm rollback and Flyway schema migration ordering fix."
-            },
-            {
-                "id": "demo_stage1_new_incident",
-                "incident_number": "INC-2025-05-01-002",
+                "id": ex["id"],
                 "severity": "info",
-                "source": "Elastic APM",
-                "started_ago": "Just now",
-                "assigned_to": "Unassigned",
-                "affected_resources": ["search-indexer", "elasticsearch-node-03"],
-                "impact": "Step 1 of Demo: Brand new incident without past memory.",
-                "label": "Elasticsearch CircuitBreakingException (Demo Stage 1: Cold Start)",
+                "source": "Synthetic Replay",
+                "label": ex["label"],
                 "incident": {
-                    "title": "Elasticsearch CircuitBreakingException on Query Node",
-                    "service": "search-indexer",
-                    "description": "Catalog search queries failing with 500 error. Search indexer node heap memory saturated.",
-                    "symptoms": "Elasticsearch cluster state Yellow. Search latency up to 8s, parent circuit breaker tripping.",
-                    "error_logs": "org.elasticsearch.common.breaker.CircuitBreakingException: [parent] Data too large, data for [<transport_request>] would be [1048576000/1000mb], which is larger than the limit of [996147200/950mb]"
+                    "title": ex["alert_text"],
+                    "service": ex.get("service", ""),
+                    "description": ex["alert_text"],
+                    "symptoms": "",
+                    "error_logs": "",
                 },
-                "demo_instruction": "Stage 1: Analyze this new incident (no past memory for this specific breaker). Resolve it with: Root Cause: 'Unbounded aggregations on unindexed field payload.details', Fix: 'Set indices.breaker.total.use_real_memory: false and clamp terms aggregation max_size=50', Outcome: WORKED. Stage 2: Re-run to see agent recall the newly learned fix!"
-            },
-            {
-                "id": "demo_stage2_similar_incident",
-                "incident_number": "INC-2025-05-01-003",
-                "severity": "critical",
-                "source": "Elastic APM",
-                "started_ago": "Moments ago",
-                "assigned_to": "Michael Johnson",
-                "affected_resources": ["search-indexer", "elasticsearch-node-01"],
-                "impact": "Step 2 of Demo: Similar incident proving closed-loop learning.",
-                "label": "Parent Circuit Breaker Tripped (Demo Stage 2: Learned Fix)",
-                "incident": {
-                    "title": "Parent Circuit Breaker Tripped on Search Cluster",
-                    "service": "search-indexer",
-                    "description": "Search queries crashing again with CircuitBreakingException under moderate load.",
-                    "symptoms": "Heap parent circuit breaker triggered on query transport request.",
-                    "error_logs": "org.elasticsearch.common.breaker.CircuitBreakingException: [parent] Data too large for [<transport_request>]"
-                },
-                "demo_instruction": "Shows recall returning the memory retained in Step 1, with agent now citing the resolution from Step 1 with high confidence!"
             }
+            for ex in _DEMO_SIGNALS
         ]
     }
 
-# Mount frontend build if it exists
+
+# Mount frontend static build LAST so every /api/* route takes precedence
 frontend_dist = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
 if frontend_dist.exists():
     app.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")

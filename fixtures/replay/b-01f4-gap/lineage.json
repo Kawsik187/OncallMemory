@@ -1,0 +1,9 @@
+[
+  {
+    "from": "hub_manifest_v2",
+    "to": "regional-summary-job",
+    "relation": "dataset_feeds_job",
+    "ordering_basis": "observed",
+    "message": "hub_manifest_v2 feeds regional-summary-job"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "entity": "svc-regional-reader",
+    "event_time": "2026-12-29T02:48:00+00:00",
+    "result": "ALLOWED",
+    "permission": "bigquery.tables.getData",
+    "message": "IAM read ALLOWED on hub_manifest_v2; zero permission denials"
+  }
+]

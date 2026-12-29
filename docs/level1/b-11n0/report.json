@@ -1,0 +1,609 @@
+{
+  "run_id": "run-b02a77761c22",
+  "level": 1,
+  "state": "FALSE_ALARM",
+  "source_mode": "replay",
+  "source_set_id": "b-11n0",
+  "created_at_utc": "2026-12-29T05:03:28.121346+00:00",
+  "updated_at_utc": "2026-12-29T05:03:28.126536+00:00",
+  "stop_reason": "verified_false_alarm",
+  "signal": {
+    "alert_text": "Transient throughput spike alert",
+    "title": "Transient throughput spike alert",
+    "service": "sort-throughput-svc",
+    "resource": null,
+    "environment": null,
+    "event_id": null,
+    "source": null,
+    "event_time": "2026-12-29T03:00:00+00:00",
+    "event_time_utc": "2026-12-29T03:00:00+00:00",
+    "received_at_utc": "2026-12-29T05:03:28.120513+00:00",
+    "metric": "events_per_min",
+    "value": 1040.0,
+    "unit": "events",
+    "threshold": 1500.0,
+    "trace_id": null,
+    "job_id": null,
+    "description": "",
+    "symptoms": "",
+    "error_logs": "",
+    "attributes": {},
+    "inferred_fields": [
+      "title"
+    ],
+    "fingerprint": "987a172cd3874f083e7405cf",
+    "dedup_key": "fp:987a172cd3874f083e7405cf:2026-12-29T03:00"
+  },
+  "detection": {
+    "verdict": "FALSE_ALARM",
+    "severity": "NOT_APPLICABLE",
+    "severity_rationale": "Verified false alarm / benign variation; no incident severity applies",
+    "domain": "unknown",
+    "detection_confidence": "high",
+    "recovered": false,
+    "windows": {
+      "baseline": "7 healthy sample(s)",
+      "current": "latest window"
+    },
+    "measurements": {
+      "baseline_mean": 1017.857,
+      "baseline_std": 22.968,
+      "signal_value": 1040.0,
+      "unit": "events",
+      "breached_records": 0,
+      "failed_runs": 0
+    },
+    "thresholds": {
+      "configured_threshold": 1500.0,
+      "unit": "events"
+    },
+    "explanation": "Current metric sits within healthy baseline distribution (mean=1017.857, std=22.968, threshold=1500.0) with 2 succeeded job(s) and zero failures.",
+    "claims": [
+      {
+        "claim_id": "clm-det-fa",
+        "text": "Current metric sits within healthy baseline distribution (mean=1017.857, std=22.968, threshold=1500.0) with 2 succeeded job(s) and zero failures.",
+        "kind": "detection",
+        "support_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-008",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": false,
+        "validation_note": null
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "event_id": "tl-1",
+      "event_time_utc": "2026-12-29T01:30:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124367+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=980 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-001"
+      ]
+    },
+    {
+      "event_id": "tl-2",
+      "event_time_utc": "2026-12-29T01:40:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124481+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=1020 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-002"
+      ]
+    },
+    {
+      "event_id": "tl-3",
+      "event_time_utc": "2026-12-29T01:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124575+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=1050 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-003"
+      ]
+    },
+    {
+      "event_id": "tl-4",
+      "event_time_utc": "2026-12-29T02:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124666+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=1010 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-004"
+      ]
+    },
+    {
+      "event_id": "tl-5",
+      "event_time_utc": "2026-12-29T02:10:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124755+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=995 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-005"
+      ]
+    },
+    {
+      "event_id": "tl-6",
+      "event_time_utc": "2026-12-29T02:20:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124845+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Healthy baseline events_per_min=1030 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-006"
+      ]
+    },
+    {
+      "event_id": "tl-8",
+      "event_time_utc": "2026-12-29T02:50:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.125971+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "All jobs succeeded; seasonal cadence within normal baseline distribution | status=succeeded",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-008"
+      ]
+    },
+    {
+      "event_id": "tl-9",
+      "event_time_utc": "2026-12-29T02:58:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.126025+00:00",
+      "kind": "first_failure",
+      "entity": "sort-throughput-svc",
+      "summary": "Zero errors, zero SLO impact | status=succeeded",
+      "ordering_basis": "observed",
+      "evidence_ids": [
+        "ev-009"
+      ]
+    },
+    {
+      "event_id": "tl-7",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.124934+00:00",
+      "kind": "last_healthy",
+      "entity": "sort-throughput-svc",
+      "summary": "Observed events_per_min=1040.0 events (threshold=1500.0 events, sustained 0m) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "ordering_basis": "tied",
+      "evidence_ids": [
+        "ev-007"
+      ]
+    },
+    {
+      "event_id": "tl-alert",
+      "event_time_utc": "2026-12-29T03:00:00+00:00",
+      "observed_at_utc": "2026-12-29T05:03:28.120513+00:00",
+      "kind": "alert",
+      "entity": "sort-throughput-svc",
+      "summary": "Alert received: Transient throughput spike alert",
+      "ordering_basis": "tied",
+      "evidence_ids": []
+    }
+  ],
+  "dependencies": {
+    "nodes": [
+      {
+        "node_id": "sort-throughput-svc",
+        "label": "sort-throughput-svc",
+        "kind": "service",
+        "status": "failed",
+        "evidence_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-003",
+          "ev-004",
+          "ev-005",
+          "ev-006",
+          "ev-007",
+          "ev-008",
+          "ev-009"
+        ]
+      }
+    ],
+    "edges": [],
+    "upstream_triggers": [],
+    "downstream_exposure": [],
+    "has_cycle": false,
+    "cycle_nodes": []
+  },
+  "diagnosis": {
+    "what_failed": "No confirmed failure; alert matches benign baseline variation",
+    "where": "sort-throughput-svc",
+    "when": "2026-12-29T03:00:00+00:00",
+    "why": "Current metric sits within healthy baseline distribution (mean=1017.857, std=22.968, threshold=1500.0) with 2 succeeded job(s) and zero failures.",
+    "trigger": null,
+    "underlying_mechanism": null,
+    "downstream_symptoms": [],
+    "causal_chain": [],
+    "root_cause": null,
+    "confirmed_blast_radius": [],
+    "possible_blast_radius": [],
+    "alternatives": [],
+    "detection_confidence": "high",
+    "cause_confidence": "unknown",
+    "confidence_rationale": "Verified false alarm — no incident cause applies",
+    "missing_evidence": [],
+    "next_safe_reads": [],
+    "what_changed": [],
+    "what_would_change_conclusion": [
+      "Sustained threshold breach across multiple samples or failed job executions"
+    ],
+    "claims": [
+      {
+        "claim_id": "clm-det-fa",
+        "text": "Current metric sits within healthy baseline distribution (mean=1017.857, std=22.968, threshold=1500.0) with 2 succeeded job(s) and zero failures.",
+        "kind": "detection",
+        "support_ids": [
+          "ev-001",
+          "ev-002",
+          "ev-008",
+          "ev-009"
+        ],
+        "counter_ids": [],
+        "limitations": [],
+        "validated": true,
+        "validation_note": "Structurally and semantically validated against current-run ledger"
+      }
+    ]
+  },
+  "evidence_ledger": [
+    {
+      "evidence_id": "ev-001",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:2",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T01:30:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124367+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=980 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 980.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "789ba5b89704c2d718892d821fa1f1fd15bfec913fbaf27bb3681f4e810a44fb",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T01:30:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "980",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=980 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-002",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:3",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T01:40:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124481+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=1020 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 1020.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "55945ff261ee8f359a19a890dcd3a5af9471a6bdd12694b3283917d61d13a6ff",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T01:40:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "1020",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=1020 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-003",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:4",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T01:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124575+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=1050 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 1050.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "7d3596a12fc440e44f46db8b0f8d2b89cb805ead66a351ff5a2210216b0fa6c4",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T01:50:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "1050",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=1050 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-004",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:5",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T02:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124666+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=1010 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 1010.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "37bccea1ca463ca084629efec19ec999006a7088b4f3a6980b15495e07dbb293",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T02:00:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "1010",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=1010 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-005",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:6",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T02:10:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124755+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=995 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 995.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "eff1c91dea27749df718884a3cd87c2926894be60126e4ec01a01041fbd1a1c8",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T02:10:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "995",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=995 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-006",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:7",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T02:20:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124845+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Healthy baseline events_per_min=1030 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 1030.0,
+      "unit": "events",
+      "window": "baseline_healthy",
+      "digest": "7e9bde410234f67851fd66c460b3a33d89cad316ab4667aeec76acb52ebed412",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T02:20:00+00:00",
+        "window": "baseline_healthy",
+        "metric": "events_per_min",
+        "value": "1030",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "24",
+        "status": "healthy",
+        "message": "Healthy baseline events_per_min=1030 events (threshold=1500.0 events, samples=24)",
+        "persistence_minutes": ""
+      }
+    },
+    {
+      "evidence_id": "ev-007",
+      "run_id": "run-b02a77761c22",
+      "source_type": "metrics_and_baselines",
+      "locator": "bundle:b-11n0/metrics_and_baselines.csv",
+      "record_range": "row:8",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T03:00:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.124934+00:00",
+      "tool_call_id": "tc-01",
+      "excerpt": "Observed events_per_min=1040.0 events (threshold=1500.0 events, sustained 0m) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0",
+      "measured_value": 1040.0,
+      "unit": "events",
+      "window": "current_15m",
+      "digest": "0d9515c947c4ce70e8ca9f5e4c990d580ee2edd84a5bc9dcacb9ac77bd9d432f",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T03:00:00+00:00",
+        "window": "current_15m",
+        "metric": "events_per_min",
+        "value": "1040.0",
+        "unit": "events",
+        "threshold": "1500.0",
+        "baseline_mean": "1014.17",
+        "baseline_std": "0.25",
+        "sample_count": "6",
+        "status": "healthy",
+        "message": "Observed events_per_min=1040.0 events (threshold=1500.0 events, sustained 0m)",
+        "persistence_minutes": "0"
+      }
+    },
+    {
+      "evidence_id": "ev-008",
+      "run_id": "run-b02a77761c22",
+      "source_type": "job_status",
+      "locator": "bundle:b-11n0/job_status.json",
+      "record_range": "record:1",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T02:50:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.125971+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "All jobs succeeded; seasonal cadence within normal baseline distribution | status=succeeded",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "e5d5a23c1c54394850e47ccdc0b326991a82f9f824d6b8899548bd4ed41edb11",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T02:50:00+00:00",
+        "status": "succeeded",
+        "message": "All jobs succeeded; seasonal cadence within normal baseline distribution"
+      }
+    },
+    {
+      "evidence_id": "ev-009",
+      "run_id": "run-b02a77761c22",
+      "source_type": "job_status",
+      "locator": "bundle:b-11n0/job_status.json",
+      "record_range": "record:2",
+      "entity": "sort-throughput-svc",
+      "event_time": "2026-12-29T02:58:00+00:00",
+      "retrieval_time": "2026-12-29T05:03:28.126025+00:00",
+      "tool_call_id": "tc-02",
+      "excerpt": "Zero errors, zero SLO impact | status=succeeded",
+      "measured_value": null,
+      "unit": null,
+      "window": null,
+      "digest": "2499a6ba1e5732f4cc55b522f6abf7ff0f096c619e4398dac8e070d2ae006d17",
+      "provenance": "raw",
+      "derived_from": [],
+      "computation": null,
+      "is_duplicate_of": null,
+      "attributes": {
+        "entity": "sort-throughput-svc",
+        "event_time": "2026-12-29T02:58:00+00:00",
+        "status": "succeeded",
+        "message": "Zero errors, zero SLO impact"
+      }
+    }
+  ],
+  "memory_leads": [],
+  "memory_comparison": null,
+  "unavailable_sources": [],
+  "prompt_injection_flags": [],
+  "usage": {
+    "code_revision": "archive-2026-12-29-v1",
+    "prompt_version": "1.0.0",
+    "fixture_seed": "20261229",
+    "configured_model": null,
+    "returned_model": null,
+    "provider": "deterministic",
+    "llm_mode": "disabled",
+    "llm_outage_reason": null,
+    "parameters": {},
+    "requested_seed": null,
+    "seed_honored": null,
+    "iterations": 0,
+    "read_calls": 2,
+    "model_calls": 0,
+    "tool_stats": [
+      {
+        "tool": "metrics_and_baselines",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      },
+      {
+        "tool": "job_status",
+        "calls": 1,
+        "failures": 0,
+        "unavailable": 0
+      }
+    ],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "token_count_note": "Confirmed zero LLM calls (deterministic false-alarm exit)",
+    "elapsed_ms": 5.06,
+    "external_services": [],
+    "data_sent_summary": "None (local replay/deterministic)",
+    "stop_reason": "verified_false_alarm",
+    "monitored_system_writes": 0
+  },
+  "approval_package": null,
+  "error_message": null
+}

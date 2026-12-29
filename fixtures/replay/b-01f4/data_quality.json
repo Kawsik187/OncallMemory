@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "hub_manifest_v2",
+    "event_time": "2026-12-29T02:40:00+00:00",
+    "status": "warning",
+    "message": "Schema drift detected: required column 'hub_region_code' absent in 100% of rows"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "carrier-rate-vendor",
+    "event_time": "2026-12-29T02:48:00+00:00",
+    "status_code": 429,
+    "message": "External dependency carrier-rate-vendor returned HTTP 429 Too Many Requests; Retry-After: 120"
+  },
+  {
+    "entity": "carrier-rate-vendor",
+    "event_time": "2026-12-29T02:52:00+00:00",
+    "status_code": 504,
+    "message": "External dependency carrier-rate-vendor gateway timeout 504 after 10s"
+  }
+]

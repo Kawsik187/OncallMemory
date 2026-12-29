@@ -1,37 +1,82 @@
 services:
+  # Default keyless, clean-start service (requires NO .env and NO external volumes)
+  oncall-memory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oncall-memory-app
+    ports:
+      - "8000:8000"
+    environment:
+      - SUBMISSION_MODE=${SUBMISSION_MODE:-true}
+      - ALLOW_REMOTE_LLM=${ALLOW_REMOTE_LLM:-false}
+      - HINDSIGHT_ENABLED=${HINDSIGHT_ENABLED:-false}
+      - HINDSIGHT_URL=${HINDSIGHT_URL:-http://hindsight:8888}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-openai/gpt-oss-120b}
+      - BANK_ID=${BANK_ID:-oncall-memory}
+      - DATABASE_PATH=/app/data/oncall_app.db
+      - ARTIFACT_DIR=/app/data/artifacts
+      - REPLAY_ROOT=/data/replay
+      - LIVE_PRODUCER_URL=${LIVE_PRODUCER_URL:-http://live-producer:8090}
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-}
+      - GCP_ACCESS_TOKEN=${GCP_ACCESS_TOKEN:-}
+      - DEMO_REVIEWER_TOKEN=${DEMO_REVIEWER_TOKEN:-}
+      - ENABLE_LOCAL_DEMO_REVIEWER=${ENABLE_LOCAL_DEMO_REVIEWER:-false}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}
+      - HOST=0.0.0.0
+      - PORT=8000
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Read-only replay bundles physically separated from app storage
+      - ./fixtures/replay:/data/replay:ro
+      # Private local SQLite store + sanitized exports (managed named volume preserves data across rebuilds)
+      - oncall-app-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  # Optional profile: standalone synthetic live telemetry producer (read-only loopback/compose GET)
+  # Start with: docker compose --profile live-demo up --build
+  live-producer:
+    profiles: ["live-demo"]
+    image: python:3.11.11-slim
+    container_name: oncall-live-producer
+    working_dir: /producer
+    command: ["python", "live_producer.py", "--host", "0.0.0.0", "--port", "8090"]
+    volumes:
+      - ./scripts/live_producer.py:/producer/live_producer.py:ro
+    ports:
+      - "127.0.0.1:8090:8090"
+    restart: unless-stopped
+
+  # Optional profile: Hindsight recall-only memory service (uses managed volume; never deletes existing user data)
+  # Start with: docker compose --profile hindsight up --build
   hindsight:
-    image: ghcr.io/vectorize-io/hindsight:latest
+    profiles: ["hindsight"]
+    image: ghcr.io/vectorize-io/hindsight:v0.10.1
     container_name: hindsight
     ports:
-      - "8888:8888"
-      - "9999:9999"
+      - "127.0.0.1:8888:8888"
     environment:
       - HINDSIGHT_API_LLM_PROVIDER=${HINDSIGHT_API_LLM_PROVIDER:-mock}
       - HINDSIGHT_API_LLM_API_KEY=${GROQ_API_KEY:-}
     volumes:
-      - hindsight-data:/home/hindsight/.pg0
-    restart: unless-stopped
-
-  incident-agent:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: incident-response-agent
-    ports:
-      - "8000:8000"
-    environment:
-      - HINDSIGHT_URL=http://hindsight:8888
-      - GROQ_API_KEY=${GROQ_API_KEY:-}
-      - LLM_MODEL=${LLM_MODEL:-openai/gpt-oss-120b}
-      - BANK_ID=${BANK_ID:-oncall-memory}
-      - HOST=0.0.0.0
-      - PORT=8000
-    env_file:
-      - .env
-    depends_on:
-      - hindsight
+      - hindsight-managed-data:/home/hindsight/.pg0
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8888/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
 
 volumes:
-  hindsight-data:
-    external: true
+  oncall-app-data:
+  hindsight-managed-data:

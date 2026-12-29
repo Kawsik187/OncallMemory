@@ -1,0 +1,19 @@
+Requirement ID,Feature / Requirement,Implementing Modules,Mapped Test Cases,Overall Status,Linked Defects / Notes
+REQ-001,Health & Availability Reporting,"GET /api/health, Header.tsx","TC-BE-008..010, TC-FE-011..013, TC-E2E-004",PASS,BUG-011 (Closed)
+REQ-002,Preset Scenarios Loading,"GET /api/presets, IncidentInputForm.tsx","TC-BE-011, TC-FE-017..021",PASS,BUG-022 (Closed)
+REQ-003,Incident Input & Validation,"models.py, IncidentInputForm.tsx","TC-BE-059..073, TC-FE-017..021",PASS,"BUG-015, BUG-019 (Closed)"
+REQ-004,Memory-Augmented Analysis,"POST /api/incidents/analyze, agent.py, RecommendationView.tsx","TC-BE-003, TC-BE-012..021, TC-BE-074..098, TC-E2E-001",PASS,"BUG-005, BUG-009, BUG-021 (Closed)"
+REQ-005,Service Boundary & Relevance Ranking,"relevance.py, test_scenarios.py","TC-BE-102..110, TC-BE-115..119, TC-BE-049",PASS,BUG-016 (Closed)
+REQ-006,Side-by-Side Comparison,"POST /api/incidents/compare, ComparisonView.tsx","TC-BE-004, TC-BE-007, TC-BE-022, TC-FE-029, TC-E2E-002",PASS,BUG-005 (Closed)
+REQ-007,Resolve & Retain Outcome (WORKED/FAILED),"POST /api/incidents/resolve, ResolveModal.tsx","TC-BE-023..025, TC-BE-111..114, TC-FE-022..026, TC-E2E-001, TC-E2E-007",PASS,"BUG-002, BUG-003, BUG-004 (Closed)"
+REQ-008,Systemic Reflection & Resilience,"POST /api/incidents/reflect, ReflectView.tsx","TC-BE-006, TC-BE-026, TC-BE-099..101, TC-FE-028, TC-E2E-002",PASS,"BUG-009, BUG-013 (Closed)"
+REQ-009,Idempotent Memory Seeding,"POST /api/seed, seed_data.py, Header.tsx","TC-BE-002, TC-BE-027, TC-BE-112..113, TC-E2E-003",PASS,BUG-006 (Closed)
+REQ-010,Graceful Degradation & Fallback,"hindsight_service.py, llm_service.py","TC-BE-005, TC-BE-038..047, TC-BE-051..058",PASS,"BUG-005, BUG-017 (Closed)"
+REQ-011,Test Isolation & Bank Protection,"config.py, hindsight_service.py, conftest.py","TC-BE-043, TC-BE-127..128",PASS,BUG-001 (Closed)
+REQ-012,Two-Stage Live Learning Demo,"App.tsx, presets, ResolveModal.tsx","TC-BE-048, TC-E2E-003, TC-E2E-012",PASS,BUG-007 (Closed)
+REQ-013,Slow Network & Stale Response Guard,"App.tsx, api.ts","TC-FE-033, TC-E2E-005, TC-E2E-014",PASS,BUG-008 (Closed)
+REQ-014,Security & Privacy Hardening,"security.py, main.py, llm_service.py","TC-BE-120..129, TC-DEP-001",PASS,"BUG-012, BUG-014, BUG-018 (Closed); BUG-026 (Open Arch)"
+REQ-015,Responsive & Accessible UI (WCAG 2.2 AA),"All frontend components, index.css","TC-E2E-006, TC-E2E-008, TC-E2E-009",PASS,BUG-019 (Closed); BUG-024 (Open P3)
+REQ-016,Performance & Load Stability,Backend FastAPI + built Vite bundle,"TC-PERF-001..005, TC-E2E-009",PASS,BUG-023 (Open P3)
+REQ-017,Docker & Nginx Deployment,"Dockerfile*, docker-compose.yml, nginx.conf","TC-DOC-001..003, TC-BLK-001..002",BLOCKED (Runtime) / PASS (Static),BUG-020 (Static Verified); BUG-025 (Open P3)
+REQ-018,Live Hindsight & Live Groq Integration,External services,TC-BLK-003..004,BLOCKED,Env missing Hindsight server & GROQ_API_KEY

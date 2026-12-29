@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OnCall Memory Report — run-b02a77761c22</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; color: #171717; max-width: 960px; margin: 24px auto; padding: 0 20px; line-height: 1.5; }
+  h1, h2 { font-weight: 600; }
+  section { border: 1px solid #d4d4d8; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid #e4e4e7; text-align: left; padding: 6px; vertical-align: top; }
+  code { background: #f4f4f5; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>OnCall Memory — Investigation Report</h1>
+  <section>
+    <p><strong>Run ID:</strong> <code>run-b02a77761c22</code> | <strong>Level:</strong> 2 | <strong>State:</strong> <code>FALSE_ALARM</code> | <strong>Mode:</strong> <code>replay</code></p>
+    <p><strong>Signal:</strong> Transient throughput spike alert (<code>sort-throughput-svc</code>)</p>
+    <p><strong>Verdict:</strong> <code>FALSE_ALARM</code> | <strong>Severity:</strong> <code>NOT_APPLICABLE</code> | <strong>Domain:</strong> <code>unknown</code></p>
+    <p><strong>Root Cause:</strong> null (insufficient direct evidence)</p>
+    <p><strong>Cause Confidence:</strong> <code>unknown</code> — Verified false alarm — no incident cause applies</p>
+    <p><strong>Monitored system writes:</strong> 0 (read-only invariant)</p>
+  </section>
+  <section><h2>Level 2 Proposal &amp; Human Gate</h2><p><strong>Package:</strong> <code>pkg-run-b02a77761c22-1</code> (rev 1) | <strong>Digest:</strong> <code>a6f81d04feed7a7b...</code></p><p><strong>Status:</strong> <code>NO_ACTION_FALSE_ALARM</code> | <strong>Advisory only:</strong> true | <strong>Execution enabled:</strong> false</p><p><strong>Intervention:</strong> None</p><p><strong>Rollback:</strong> Current state (no change proposed)</p></section>
+  <section>
+    <h2>Evidence Appendix (Sanitized)</h2>
+    <table><thead><tr><th>ID</th><th>Provenance</th><th>Source</th><th>Entity</th><th>Event Time</th><th>Excerpt</th></tr></thead><tbody><tr><td><code>ev-001</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T01:30:00+00:00</code></td><td>Healthy baseline events_per_min=980 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-002</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T01:40:00+00:00</code></td><td>Healthy baseline events_per_min=1020 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-003</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T01:50:00+00:00</code></td><td>Healthy baseline events_per_min=1050 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-004</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T02:00:00+00:00</code></td><td>Healthy baseline events_per_min=1010 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-005</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T02:10:00+00:00</code></td><td>Healthy baseline events_per_min=995 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-006</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T02:20:00+00:00</code></td><td>Healthy baseline events_per_min=1030 events (threshold=1500.0 events, samples=24) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-007</code></td><td>raw</td><td>metrics_and_baselines</td><td>sort-throughput-svc</td><td><code>2026-12-29T03:00:00+00:00</code></td><td>Observed events_per_min=1040.0 events (threshold=1500.0 events, sustained 0m) | status=healthy | baseline_mean=1014.17 | baseline_std=0.25 | threshold=1500.0</td></tr><tr><td><code>ev-008</code></td><td>raw</td><td>job_status</td><td>sort-throughput-svc</td><td><code>2026-12-29T02:50:00+00:00</code></td><td>All jobs succeeded; seasonal cadence within normal baseline distribution | status=succeeded</td></tr><tr><td><code>ev-009</code></td><td>raw</td><td>job_status</td><td>sort-throughput-svc</td><td><code>2026-12-29T02:58:00+00:00</code></td><td>Zero errors, zero SLO impact | status=succeeded</td></tr></tbody></table>
+  </section>
+</body>
+</html>

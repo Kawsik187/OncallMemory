@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "sql-margin-agg",
+    "event_time": "2026-12-29T02:25:00+00:00",
+    "status": "succeeded",
+    "message": "Last healthy SQL job run ok"
+  },
+  {
+    "entity": "sql-margin-agg",
+    "event_time": "2026-12-29T02:48:00+00:00",
+    "status": "failed",
+    "message": "Transformation query failed"
+  }
+]

@@ -1,0 +1,1 @@
+2026-12-29T02:48:00+00:00 ERROR service=sql-margin-agg QueryFailedException: SQLSTATE 22012 division by zero in aggregation query

@@ -1,0 +1,8 @@
+entity,event_time,window,metric,value,unit,threshold,baseline_mean,baseline_std,sample_count,status,message,persistence_minutes
+manifest-dq-gate,2026-12-29T01:30:00+00:00,baseline_healthy,null_rate_pct,0.2,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.2 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T01:40:00+00:00,baseline_healthy,null_rate_pct,0.1,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.1 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T01:50:00+00:00,baseline_healthy,null_rate_pct,0.2,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.2 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T02:00:00+00:00,baseline_healthy,null_rate_pct,0.3,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.3 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T02:10:00+00:00,baseline_healthy,null_rate_pct,0.1,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.1 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T02:20:00+00:00,baseline_healthy,null_rate_pct,0.2,percent,3.0,0.18,0.25,24,healthy,"Healthy baseline null_rate_pct=0.2 percent (threshold=3.0 percent, samples=24)",
+manifest-dq-gate,2026-12-29T03:00:00+00:00,current_15m,null_rate_pct,62.0,percent,3.0,0.18,0.25,6,breached,"Observed null_rate_pct=62.0 percent (threshold=3.0 percent, sustained 18m)",18

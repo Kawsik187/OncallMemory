@@ -1,0 +1,54 @@
+{
+  "manifest_version": "1.0",
+  "bundle_id": "b-02a9",
+  "description": "Synthetic logistics bundle \u2014 opaque set 02a9",
+  "fixture_seed": "20261229",
+  "time_range": {
+    "start": "2026-12-29T01:00:00+00:00",
+    "end": "2026-12-29T03:30:00+00:00"
+  },
+  "sources": {
+    "metrics_and_baselines": {
+      "path": "metrics_and_baselines.csv",
+      "format": "csv",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "lineage": {
+      "path": "lineage.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "job_status": {
+      "path": "job_status.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "schema_contracts": {
+      "path": "schema_contracts.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "access_audit": {
+      "path": "access_audit.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "logs": {
+      "path": "logs.jsonl",
+      "format": "jsonl",
+      "available": true,
+      "schema_version": "1.0"
+    },
+    "deployments_config": {
+      "path": "deployments_config.json",
+      "format": "json",
+      "available": true,
+      "schema_version": "1.0"
+    }
+  }
+}

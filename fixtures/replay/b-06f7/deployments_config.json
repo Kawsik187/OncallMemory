@@ -1,0 +1,9 @@
+[
+  {
+    "entity": "edge-lb-west",
+    "event_time": "2026-12-29T02:45:00+00:00",
+    "deployment_id": "tf-441",
+    "action": "infra_rollout",
+    "message": "Terraform infrastructure rollout tf-441 changed ingress backend route port 8080 -> 9090"
+  }
+]

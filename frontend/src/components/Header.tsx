@@ -1,95 +1,112 @@
 import React from 'react';
-import type { HealthStatus } from '../types';
-import { Database, Cpu, RefreshCw, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import type { HealthStatus, SourceMode } from '../types';
 
 interface HeaderProps {
   health: HealthStatus | null;
-  onSeed: () => void;
-  isSeeding: boolean;
-  seedResult: string | null;
+  level: 1 | 2;
+  onLevelChange: (lvl: 1 | 2) => void;
+  sourceMode: SourceMode;
+  onSourceModeChange: (mode: SourceMode) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ health, onSeed, isSeeding, seedResult }) => {
+export const Header: React.FC<HeaderProps> = ({
+  health,
+  level,
+  onLevelChange,
+  sourceMode,
+  onSourceModeChange,
+}) => {
+  const modelLabel = health
+    ? health.model_mode === 'groq'
+      ? `Groq (${health.llm_model})`
+      : 'Deterministic'
+    : 'Offline';
+
   return (
-    <header className="border-b border-zinc-800/80 bg-[#090b0f]/90 backdrop-blur-md sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          {/* Logo & Branding */}
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo.png"
-              alt="OnCall Memory Logo"
-              className="w-10 h-10 rounded-xl object-cover border border-zinc-800 bg-black flex-shrink-0"
-            />
-
-            <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                OnCall Memory
-              </h1>
-              <p className="text-xs text-zinc-400">
-                Memory-augmented with Hindsight
-              </p>
-            </div>
-          </div>
-
-          {/* Status Indicators & Seed Action */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Hindsight Bank Indicator */}
-            <div className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-[#11141b] border border-zinc-800 text-zinc-300">
-              <Database className="w-3.5 h-3.5 text-red-400" />
-              <span className="text-zinc-400">Bank:</span>
-              <span className="font-mono font-medium text-zinc-200">
-                {health?.bank_id || 'oncall-memory'}
-              </span>
-              {health?.hindsight_connected ? (
-                <span className="flex items-center gap-1 text-emerald-400 font-semibold ml-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="text-[11px]">Connected</span>
-                </span>
-              ) : (
-                <span className="flex items-center gap-1 text-amber-400 ml-1" title={health?.hindsight_status}>
-                  <AlertTriangle className="w-3 h-3" />
-                  <span className="text-[11px] font-medium">Fallback</span>
-                </span>
-              )}
-            </div>
-
-            {/* LLM Model Indicator */}
-            <div className="flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-lg bg-[#11141b] border border-zinc-800 text-zinc-300">
-              <Cpu className="w-3.5 h-3.5 text-zinc-400" />
-              <span className="text-zinc-400">LLM:</span>
-              <span className="font-mono text-zinc-200 font-medium">
-                {health?.llm_model || 'openai/gpt-oss-120b'}
-              </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-red-950/60 text-red-300 border border-red-700/50 font-semibold">
-                Groq
-              </span>
-            </div>
-
-            {/* Seed Bank Action */}
-            <button
-              onClick={onSeed}
-              disabled={isSeeding}
-              className="flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-lg bg-red-900 hover:bg-red-800 active:bg-red-950 text-white font-medium border border-red-700/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm shadow-red-950/40"
-              title="Seeds ~12 realistic incidents into Hindsight bank oncall-memory"
-            >
-              {isSeeding ? (
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
-              ) : (
-                <Database className="w-3.5 h-3.5 text-white" />
-              )}
-              <span>{isSeeding ? 'Seeding...' : 'Seed Bank (~12)'}</span>
-            </button>
+    <header className="sticky top-0 z-30 border-b border-[rgba(237,237,237,0.08)] bg-[#0f0f10]">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/favicon.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 shrink-0"
+          />
+          <div className="flex flex-col leading-tight">
+            <span className="text-[15px] font-semibold text-[#ededed]">
+              OnCall Memory
+            </span>
+            <span className="text-[12px] text-[#a1a1a6]">
+              Adaptive incident investigation
+            </span>
           </div>
         </div>
 
-        {/* Seed confirmation banner (Green for successful action!) */}
-        {seedResult && (
-          <div className="mt-2.5 text-xs py-2 px-3.5 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-emerald-200 flex items-center gap-2 animate-fadeIn shadow-lg shadow-emerald-950/50">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <span className="font-medium">{seedResult}</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Investigation level"
+            className="inline-flex rounded-md border border-[rgba(237,237,237,0.08)] bg-[#19191b] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => onLevelChange(1)}
+              aria-pressed={level === 1}
+              className={`rounded px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                level === 1
+                  ? 'bg-[#232325] text-[#ededed]'
+                  : 'text-[#a1a1a6] hover:text-[#ededed]'
+              }`}
+            >
+              Level 1
+            </button>
+            <button
+              type="button"
+              onClick={() => onLevelChange(2)}
+              aria-pressed={level === 2}
+              className={`rounded px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                level === 2
+                  ? 'bg-[#232325] text-[#ededed]'
+                  : 'text-[#a1a1a6] hover:text-[#ededed]'
+              }`}
+            >
+              Level 2
+            </button>
           </div>
-        )}
+
+          <label className="sr-only" htmlFor="header-source-mode">
+            Source mode
+          </label>
+          <select
+            id="header-source-mode"
+            value={sourceMode}
+            onChange={(e) => onSourceModeChange(e.target.value as SourceMode)}
+            className="rounded-md border border-[rgba(237,237,237,0.08)] bg-[#19191b] px-2.5 py-1.5 text-[12px] font-medium text-[#ededed]"
+          >
+            <option value="replay">Replay (keyless)</option>
+            <option value="live_demo">Live demo (synthetic)</option>
+            <option value="connected">Connected (GCP Logging)</option>
+          </select>
+
+          <span
+            className="hidden items-center gap-1.5 rounded-md border border-[rgba(237,237,237,0.08)] bg-[#19191b] px-2.5 py-1.5 text-[12px] text-[#a1a1a6] sm:inline-flex"
+            title="Active reasoning engine"
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                health?.status === 'online' ? 'bg-[#4cc38a]' : 'bg-[#e5484d]'
+              }`}
+            />
+            {modelLabel}
+          </span>
+
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-[rgba(76,195,138,0.28)] bg-[rgba(76,195,138,0.08)] px-2.5 py-1.5 text-[12px] font-medium text-[#4cc38a]">
+            <ShieldCheck size={14} strokeWidth={1.5} aria-hidden="true" />
+            Read-only
+          </span>
+        </div>
       </div>
     </header>
   );

@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "tbl_omega_77",
+    "event_time": "2026-12-29T07:40:00+05:00",
+    "status": "warning",
+    "message": "Drift: column 'zone_tag_alpha' missing in payload"
+  }
+]

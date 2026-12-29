@@ -1,0 +1,16 @@
+[
+  {
+    "from": "proc_zeta_42",
+    "to": "rpt_delta_19",
+    "relation": "job_produces_table",
+    "ordering_basis": "observed",
+    "message": "proc_zeta_42 produces rpt_delta_19"
+  },
+  {
+    "from": "tbl_omega_77",
+    "to": "proc_zeta_42",
+    "relation": "dataset_feeds_job",
+    "ordering_basis": "observed",
+    "message": "tbl_omega_77 feeds proc_zeta_42"
+  }
+]

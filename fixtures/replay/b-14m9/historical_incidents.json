@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "billing-sync-svc",
+    "event_time": "2026-12-22T04:20:00+00:00",
+    "outcome": "WORKED",
+    "message": "[01 Aug 2026] INCIDENT: Sync delay | SERVICE: billing-sync-svc | ROOT CAUSE: Database connection pool exhausted | FIX (WORKED): Increased pool size to 80"
+  }
+]

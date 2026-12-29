@@ -1,0 +1,11 @@
+[
+  {
+    "entity": "route_table",
+    "event_time": "2026-12-29T02:44:00+00:00",
+    "action": "contract_change",
+    "removed_fields": [
+      "route_tier"
+    ],
+    "message": "Contract removed field 'route_tier'"
+  }
+]

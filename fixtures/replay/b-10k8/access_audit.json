@@ -1,0 +1,8 @@
+[
+  {
+    "entity": "cold-bay-04",
+    "event_time": "2026-12-29T02:50:00+00:00",
+    "result": "PERMISSION_DENIED",
+    "message": "mTLS client certificate expired; broker rejected connection from cold-bay-04"
+  }
+]
